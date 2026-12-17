@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">PureRep symbol monochrome</title>
+  <desc id="desc">Monochrome version of the PureRep symbol.</desc>
+  <rect width="1024" height="1024" rx="224" fill="#1D1D1F"/>
+  <path fill="#FFFFFF" d="M216 236c0-38 31-68 69-68h122c38 0 68 30 68 68v551c0 18-10 34-26 42l-103 51c-51 25-110-12-110-69V236Zm259 0c0-38 31-68 69-68h122c38 0 68 30 68 68v175h-92c-82 0-148 66-148 148v177l-76 38V236h57Zm0 323c0-31 25-56 56-56h111v92c0 51-41 92-92 92h-75v-128Z"/>
+</svg>

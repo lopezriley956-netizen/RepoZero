@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">PureRep brand preview</title>
+  <desc id="desc">Recommended double-plate P symbol shown on light, dark, matcha, monochrome and small-size backgrounds.</desc>
+  <rect width="1200" height="780" fill="#f4f4f1"/>
+  <text x="64" y="66" font-family="Inter, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1d1d1f">PureRep · 01-01 品牌预览</text>
+  <text x="64" y="98" font-family="Inter, Helvetica, Arial, sans-serif" font-size="16" fill="#5f6266">推荐方向 B · 双片负形 P</text>
+  <g transform="translate(64 140)">
+    <rect width="240" height="240" rx="24" fill="#fafaf8" stroke="#e4eddf" stroke-width="2"/>
+    <g transform="translate(56 40) scale(.125)"><rect width="1024" height="1024" rx="224" fill="#466B40"/><path fill="#FAFAF8" d="M216 236c0-38 31-68 69-68h122c38 0 68 30 68 68v551c0 18-10 34-26 42l-103 51c-51 25-110-12-110-69V236Zm259 0c0-38 31-68 69-68h122c38 0 68 30 68 68v175h-92c-82 0-148 66-148 148v177l-76 38V236h57Zm0 323c0-31 25-56 56-56h111v92c0 51-41 92-92 92h-75v-128Z"/></g>
+    <text x="24" y="222" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#1d1d1f">浅色背景 · 128 px</text>
+  </g>
+  <g transform="translate(320 140)">
+    <rect width="240" height="240" rx="24" fill="#1d1d1f"/>
+    <g transform="translate(56 40) scale(.125)"><rect width="1024" height="1024" rx="224" fill="#1D1D1F"/><path fill="#FFFFFF" d="M216 236c0-38 31-68 69-68h122c38 0 68 30 68 68v551c0 18-10 34-26 42l-103 51c-51 25-110-12-110-69V236Zm259 0c0-38 31-68 69-68h122c38 0 68 30 68 68v175h-92c-82 0-148 66-148 148v177l-76 38V236h57Zm0 323c0-31 25-56 56-56h111v92c0 51-41 92-92 92h-75v-128Z"/></g>
+    <text x="24" y="222" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#fafaf8">深色背景 · 128 px</text>
+  </g>
+  <g transform="translate(576 140)">
+    <rect width="240" height="240" rx="24" fill="#466b40"/>
+    <g transform="translate(56 40) scale(.125)"><rect width="1024" height="1024" rx="224" fill="#466B40"/><path fill="#FAFAF8" d="M216 236c0-38 31-68 69-68h122c38 0 68 30 68 68v551c0 18-10 34-26 42l-103 51c-51 25-110-12-110-69V236Zm259 0c0-38 31-68 69-68h122c38 0 68 30 68 68v175h-92c-82 0-148 66-148 148v177l-76 38V236h57Zm0 323c0-31 25-56 56-56h111v92c0 51-41 92-92 92h-75v-128Z"/></g>
+    <text x="24" y="222" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#fafaf8">抹茶背景 · 128 px</text>
+  </g>
+  <g transform="translate(832 140)">
+    <rect width="240" height="240" rx="24" fill="#ffffff" stroke="#d8d8d4" stroke-width="2"/>
+    <g transform="translate(56 40) scale(.125)"><rect width="1024" height="1024" rx="224" fill="#1D1D1F"/><path fill="#FFFFFF" d="M216 236c0-38 31-68 69-68h122c38 0 68 30 68 68v551c0 18-10 34-26 42l-103 51c-51 25-110-12-110-69V236Zm259 0c0-38 31-68 69-68h122c38 0 68 30 68 68v175h-92c-82 0-148 66-148 148v177l-76 38V236h57Zm0 323c0-31 25-56 56-56h111v92c0 51-41 92-92 92h-75v-128Z"/></g>
+    <text x="24" y="222" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#1d1d1f">单色版本 · 128 px</text>
+  </g>
+  <text x="64" y="440" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1d1d1f">小尺寸观察</text>
+  <g transform="translate(64 466)">
+    <rect width="120" height="120" rx="24" fill="#fafaf8" stroke="#e4eddf" stroke-width="2"/><g transform="translate(36 24) scale(.0586)"><rect width="1024" height="1024" rx="224" fill="#466B40"/><path fill="#FAFAF8" d="M216 236c0-38 31-68 69-68h122c38 0 68 30 68 68v551c0 18-10 34-26 42l-103 51c-51 25-110-12-110-69V236Zm259 0c0-38 31-68 69-68h122c38 0 68 30 68 68v175h-92c-82 0-148 66-148 148v177l-76 38V236h57Zm0 323c0-31 25-56 56-56h111v92c0 51-41 92-92 92h-75v-128Z"/></g><text x="24" y="104" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#1d1d1f">48 px</text>
+  </g>
+  <g transform="translate(208 466)"><rect width="120" height="120" rx="24" fill="#1d1d1f"/><g transform="translate(36 24) scale(.0586)"><rect width="1024" height="1024" rx="224" fill="#1D1D1F"/><path fill="#FFFFFF" d="M216 236c0-38 31-68 69-68h122c38 0 68 30 68 68v551c0 18-10 34-26 42l-103 51c-51 25-110-12-110-69V236Zm259 0c0-38 31-68 69-68h122c38 0 68 30 68 68v175h-92c-82 0-148 66-148 148v177l-76 38V236h57Zm0 323c0-31 25-56 56-56h111v92c0 51-41 92-92 92h-75v-128Z"/></g><text x="24" y="104" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#fafaf8">48 px</text></g>
+  <g transform="translate(352 466)"><rect width="120" height="120" rx="24" fill="#466b40"/><g transform="translate(36 24) scale(.0586)"><rect width="1024" height="1024" rx="224" fill="#466B40"/><path fill="#FAFAF8" d="M216 236c0-38 31-68 69-68h122c38 0 68 30 68 68v551c0 18-10 34-26 42l-103 51c-51 25-110-12-110-69V236Zm259 0c0-38 31-68 69-68h122c38 0 68 30 68 68v175h-92c-82 0-148 66-148 148v177l-76 38V236h57Zm0 323c0-31 25-56 56-56h111v92c0 51-41 92-92 92h-75v-128Z"/></g><text x="24" y="104" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#fafaf8">48 px</text></g>
+  <g transform="translate(496 466)"><rect width="120" height="120" rx="24" fill="#ffffff" stroke="#d8d8d4" stroke-width="2"/><g transform="translate(36 24) scale(.0586)"><rect width="1024" height="1024" rx="224" fill="#1D1D1F"/><path fill="#FFFFFF" d="M216 236c0-38 31-68 69-68h122c38 0 68 30 68 68v551c0 18-10 34-26 42l-103 51c-51 25-110-12-110-69V236Zm259 0c0-38 31-68 69-68h122c38 0 68 30 68 68v175h-92c-82 0-148 66-148 148v177l-76 38V236h57Zm0 323c0-31 25-56 56-56h111v92c0 51-41 92-92 92h-75v-128Z"/></g><text x="24" y="104" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#1d1d1f">48 px</text></g>
+  <text x="64" y="670" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1d1d1f">字标预览</text>
+  <rect x="64" y="694" width="1008" height="58" rx="16" fill="#fafaf8" stroke="#e4eddf"/>
+  <text x="96" y="734" font-family="Inter, Helvetica, Arial, sans-serif" font-size="42" font-weight="650" letter-spacing="-1.5" fill="#1d1d1f">PureRep</text>
+</svg>

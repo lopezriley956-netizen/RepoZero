@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PureRep brand preview</title>
+<style>
+  :root { font-family: Inter, Helvetica, Arial, sans-serif; color: #1d1d1f; background: #fafaf8; }
+  body { margin: 32px; }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  p { color: #5f6266; margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 16px; max-width: 880px; }
+  .card { display: grid; place-items: center; min-height: 210px; border-radius: 20px; padding: 16px; }
+  .light { background: #fafaf8; border: 1px solid #e4eddf; }
+  .dark { background: #1d1d1f; }
+  .green { background: #466b40; }
+  .mono { background: #fff; border: 1px solid #ddd; }
+  img { width: 128px; height: 128px; }
+  .small img { width: 48px; height: 48px; }
+  .label { align-self: end; font-size: 13px; }
+</style>
+<h1>PureRep · 01-01 品牌预览</h1>
+<p>推荐方向 B · 双片负形 P。统一观察 128 px 与 48 px，小尺寸图标不放字标。</p>
+<section class="grid">
+  <div class="card light"><img src="purerep-brand.svg"><span class="label">浅色背景</span></div>
+  <div class="card dark"><img src="purerep-brand-mono.svg"><span class="label" style="color:#fafaf8">深色背景</span></div>
+  <div class="card green"><img src="purerep-brand-mono.svg"><span class="label" style="color:#fafaf8">抹茶背景</span></div>
+  <div class="card mono"><img src="purerep-brand-mono.svg"><span class="label">单色版本</span></div>
+  <div class="card light small"><img src="purerep-brand.svg"><span class="label">48 px</span></div>
+  <div class="card dark small"><img src="purerep-brand-mono.svg"><span class="label" style="color:#fafaf8">48 px 深色</span></div>
+  <div class="card green small"><img src="purerep-brand-mono.svg"><span class="label" style="color:#fafaf8">48 px 抹茶</span></div>
+  <div class="card mono small"><img src="purerep-brand-mono.svg"><span class="label">48 px 单色</span></div>
+</section>
+<p style="margin-top:24px"><img src="purerep-wordmark.svg" style="width:100%;max-width:760px;height:auto" alt="PureRep wordmark"></p>
