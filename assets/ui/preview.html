@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>PureRep · UI 规范</title>
+  <link rel="icon" href="../brand/purerep-brand.svg">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="preview.css">
+  <script defer src="preview.js"></script>
+</head>
+<body data-scale="100" data-visible="light">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-barbell" viewBox="0 0 24 24">
+      <g transform="rotate(-36 12 12)">
+        <path d="M1 12h2m4 0h10m4 0h2"/>
+        <rect x="3" y="5" width="4" height="14" rx="1.6"/>
+        <rect x="17" y="5" width="4" height="14" rx="1.6"/>
+      </g>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.4 10a9 9 0 1 1 2.1 8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8"/><path d="M10 2h4m-2 4V2m0 8v4l3 1m3-7 2-2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5.5q0-1.5 1.5-.7l11 6.4q1.2.8 0 1.6l-11 6.4q-1.5.8-1.5-.7Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4.4" stroke-linecap="round" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="i-skip" viewBox="0 0 24 24"><path fill="currentColor" d="M5 5.5q0-1.5 1.5-.7l9.5 6.4q1.2.8 0 1.6l-9.5 6.4q-1.5.8-1.5-.7Z"/><path stroke-width="2.6" d="M20 5v14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M9 15h6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16 12-12q1.4-1.4 2.8 0L20 5.2q1.4 1.4 0 2.8L8 20l-5 1Zm10-10 4 4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/></symbol>
+    <symbol id="i-erase" viewBox="0 0 24 24"><path d="M9 5h11q2 0 2 2v10q0 2-2 2H9l-7-7ZM11 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap mast">
+      <h1><img width="36" height="36" src="../brand/purerep-brand.svg" alt=""><b>PureRep</b><span>UI 规范</span></h1>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="示例语言" data-control="lang">
+          <button data-value="zh" aria-pressed="true">中文</button>
+          <button data-value="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <div class="seg" role="group" aria-label="重量单位" data-control="unit">
+          <button data-value="kg" aria-pressed="true">kg</button>
+          <button data-value="lb" aria-pressed="false">lb</button>
+        </div>
+        <label class="drop">
+          <span aria-hidden="true">Aa</span>
+          <select aria-label="组件字号" id="scale">
+            <option value="100">100%</option>
+            <option value="150">150%</option>
+            <option value="200">200%</option>
+          </select>
+          <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+        </label>
+        <button id="reset" title="重置全部示例" aria-label="重置全部示例"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h2>训练记录</h2>
+        <p>试着把第 2 组改为 7 次，再勾选完成。</p>
+      </div>
+      <div class="trials">
+        <button class="toggle" id="long" aria-pressed="false">长动作名</button>
+        <button class="toggle" id="keyboard" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg>模拟键盘</button>
+      </div>
+    </div>
+    <div class="seg phone-only" role="group" aria-label="预览主题" data-control="visible">
+      <button data-value="light" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>浅色</button>
+      <button data-value="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>深色</button>
+    </div>
+
+    <div class="pair" id="pair"></div>
+    <noscript>请在浏览器里启用 JavaScript 以操作本地合成样例。</noscript>
+    <div class="presets">
+      <h3>第 2 组状态</h3>
+      <div class="seg" role="group" aria-label="载入一组示例值" data-control="preset">
+        <button data-value="prefill" aria-pressed="true">预填</button>
+        <button data-value="edited" aria-pressed="false">已修改</button>
+        <button data-value="invalid" aria-pressed="false">输入错误</button>
+        <button data-value="saving" aria-pressed="false">保存中</button>
+        <button data-value="failed" aria-pressed="false">未保存</button>
+        <button data-value="done" aria-pressed="false">已完成</button>
+      </div>
+      <button class="toggle" id="fail-once" aria-pressed="false">下次保存失败</button>
+    </div>
+    <p class="footnote">切换状态会载入示例值。选中「下次保存失败」后勾选，可用自己的输入试一次重试。计时器独立演示。</p>
+    <div class="section-label"><h2>训练日与按钮</h2><span>单选、主操作、禁用与重试</span></div>
+    <div class="pair" id="actions"></div>
+    <div class="section-label"><h2>颜色与排版</h2><span>点击色值复制</span></div>
+    <div class="pair" id="foundations"></div>
+    <section class="measures">
+      <div><h3>间距</h3><p>按 4 px 递增，常用 8、12、16、20、24、32。</p></div>
+      <div><h3>轮廓</h3><p>输入框圆角 12 px，卡片 20 px。图标使用 24 px 画布。</p></div>
+      <div><h3>触控</h3><p>操作区域至少 48 × 48 px。放大时优先换行并增高。</p></div>
+    </section>
+  </main>
+  <footer class="wrap">PureRep &nbsp; / &nbsp; 01-02 &nbsp; · &nbsp; 本地设计样例，仅使用合成数据。</footer>
+  <aside id="pad" hidden aria-label="模拟数字键盘">
+    <div class="pad-inner">
+      <div class="pad-top"><b id="pad-title"></b><button id="hide-pad">收起键盘</button></div>
+      <div class="keys"></div>
+    </div>
+  </aside>
+  <div id="announce" role="status" class="sr"></div>
+  <div id="toast" hidden></div>
+</body>
+</html>

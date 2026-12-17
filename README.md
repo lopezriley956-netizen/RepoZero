@@ -13,8 +13,9 @@
 | 想了解的内容 | 入口 |
 |---|---|
 | 训练体验与设计边界 | [产品需求](docs/PRD.md) · [设计说明](docs/DESIGN.md) |
+| 品牌与组件 | [B 双片 P](assets/brand/README.md) · [UI 规范](assets/ui/README.md) · [交互预览](assets/ui/preview.html) |
 | 技术方向与数据保护 | [架构](docs/ARCHITECTURE.md) · [数据库与迁移](docs/DATABASE.md) |
 | 已定选择与未决事项 | [决策记录](docs/DECISIONS.md) · [待办](docs/BACKLOG.md) |
 | 如何判定任务完成 | [验收规则与记录](docs/QA.md) · [变更记录](CHANGELOG.md) |
 
-本轮交付为项目文档。Flutter 工程、构建与运行说明由 [02-01](docs/tasks/02-01.md) 在验证开发环境后补充。开源时间与许可证待确认。
+设计预览可在本地浏览器中打开，使用合成数据。Flutter 工程、构建与运行说明由 [02-01](docs/tasks/02-01.md) 在验证开发环境后补充。开源时间与许可证待确认。

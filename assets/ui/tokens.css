@@ -1,0 +1,70 @@
+/* 01-02 评审稿。组件共用语义色，图标底板和双片保留品牌原色。 */
+:root {
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --number: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-control: 12px;
+  --radius-panel: 20px;
+  --target: 48px;
+}
+
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --page: #FAFAF8;
+  --surface: #FFFFFF;
+  --ink: #1D1D1F;
+  --secondary: #555D56;
+  --divider: #DFE3DC;
+  --field: #F6F7F4;
+  --line: #798376;
+  --selected: #E4EDDF;
+  --accent: #A8C3A0;
+  --on-accent: #1D1D1F;
+  --action: #466B40;
+  --on-action: #FFFFFF;
+  --danger: #A82F29;
+  --danger-tint: #FFF0EC;
+  --unavailable: #E8EBE6;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #101210;
+  --surface: #1C1F1D;
+  --ink: #F6F7F3;
+  --secondary: #B6BEB5;
+  --divider: #373C37;
+  --field: #262A27;
+  --line: #899487;
+  --selected: #2D412C;
+  --accent: #A8C3A0;
+  --on-accent: #1D1D1F;
+  --action: #B9D9AD;
+  --on-action: #182A18;
+  --danger: #FFB4AA;
+  --danger-tint: #422623;
+  --unavailable: #323732;
+}
+
+.sample {
+  --scale: 1;
+  --caption: calc(13px * var(--scale));
+  --label: calc(15px * var(--scale));
+  --text: calc(16px * var(--scale));
+  --value: calc(18px * var(--scale));
+  --heading: calc(24px * var(--scale));
+  --clock: calc(36px * var(--scale));
+  font-size: var(--text);
+  line-height: 1.45;
+  background: var(--page);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+[data-scale="150"] .sample { --scale: 1.5; }
+[data-scale="200"] .sample { --scale: 2; }
