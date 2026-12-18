@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 112" width="160" height="112">
+  <defs>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#A4ABA6"/>
+      <stop offset=".12" stop-color="#5E6761"/>
+      <stop offset=".33" stop-color="#3F4742"/>
+      <stop offset=".8" stop-color="#161917"/>
+      <stop offset="1" stop-color="#353B37"/>
+    </linearGradient>
+    <linearGradient id="matcha" x2="0" y2="1">
+      <stop stop-color="#D4E7CC"/>
+      <stop offset=".3" stop-color="#A8C3A0"/>
+      <stop offset=".75" stop-color="#6C8A65"/>
+      <stop offset="1" stop-color="#425741"/>
+    </linearGradient>
+    <linearGradient id="face" x1=".14" y1="0" x2=".9" y2=".85">
+      <stop stop-color="#686F6B"/>
+      <stop offset=".26" stop-color="#454B48"/>
+      <stop offset=".76" stop-color="#2F3431"/>
+      <stop offset="1" stop-color="#1B1F1D"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#171B19"/>
+      <stop offset=".42" stop-color="#242A26"/>
+      <stop offset="1" stop-color="#535C56"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1=".15" y1="0" x2=".75" y2="1">
+      <stop stop-color="#F2F6EF"/>
+      <stop offset=".3" stop-color="#98A49C"/>
+      <stop offset=".61" stop-color="#D7DDD7"/>
+      <stop offset="1" stop-color="#6F7873"/>
+    </linearGradient>
+    <path id="slot" d="M-14-29Q0-36 14-29C21-25 16-14 10-17Q0-21-10-17C-16-14-21-25-14-29Z"/>
+    <g id="cutouts">
+      <use href="#slot"/>
+      <use href="#slot" transform="rotate(120)"/>
+      <use href="#slot" transform="rotate(240)"/>
+    </g>
+    <mask id="holes" maskUnits="userSpaceOnUse" x="-52" y="-50" width="122" height="100">
+      <rect x="-52" y="-50" width="122" height="100" fill="white"/>
+      <g fill="black">
+        <use href="#cutouts" transform="translate(5 1) scale(.91)"/>
+        <circle r="7" cx="3"/>
+      </g>
+    </mask>
+    <g id="plate" mask="url(#holes)">
+      <path d="M0-45H16a45 45 0 1 1 0 90H0Z" fill="url(#rim)" stroke="#A7B1AA" stroke-opacity=".63"/>
+      <path d="M12-45a45 45 0 0 1 0 90H6a45 45 0 0 0 0-90Z" fill="url(#matcha)"/>
+      <circle r="45" fill="url(#face)" stroke="#9EA99F" stroke-width="1.1"/>
+      <circle r="39.8" fill="none" stroke="#171A19" stroke-width="3"/>
+      <circle r="38.8" fill="none" stroke="#778376" stroke-width=".8"/>
+      <use href="#cutouts" fill="url(#inner)" stroke="#141715" stroke-width="1.8"/>
+      <circle r="15.9" fill="#222825" stroke="#656B66" stroke-width=".8"/>
+      <circle r="12.5" fill="url(#chrome)"/>
+      <circle r="9" fill="url(#inner)" stroke="#353F37"/>
+      <path d="M-14-34.6a37.3 37.3 0 0 1 28 0" fill="none" stroke="#A8C3A0" stroke-width="2.7" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <use href="#plate" transform="translate(96 50) rotate(-18) scale(.81 .95) rotate(3)"/>
+  <use href="#plate" transform="translate(55 61) rotate(-18) scale(.85 1)"/>
+</svg>

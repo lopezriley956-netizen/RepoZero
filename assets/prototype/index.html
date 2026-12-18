@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PureRep · 核心交互原型</title>
+  <link rel="icon" href="../brand/purerep-brand.svg">
+  <link rel="stylesheet" href="../ui/tokens.css">
+  <link rel="stylesheet" href="prototype.css">
+  <script src="model.js" defer></script>
+  <script src="icons.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-scale="100">
+  <header class="workspace">
+    <div class="wordmark"><img src="../brand/purerep-brand.svg" width="34" height="34" alt="">PureRep<span>交互原型</span></div>
+    <div id="settings"></div>
+  </header>
+  <main class="stage">
+    <div id="device" class="sample" data-theme="light">
+      <div class="device-inner">
+        <div id="app-head"></div>
+        <div id="content" tabindex="-1"></div>
+        <div id="utilities"></div>
+        <div id="rest"></div>
+        <div id="keypad" hidden></div>
+        <div id="bottom"></div>
+      </div>
+      <div id="layer" hidden></div>
+      <div class="sr" role="status" id="announce"></div>
+      <div id="toast" hidden></div>
+    </div>
+    <aside class="guide" id="guide" aria-label="原型演示控制"></aside>
+  </main>
+  <noscript>请在浏览器中打开 JavaScript 以使用 PureRep 本地原型。</noscript>
+</body>
+</html>

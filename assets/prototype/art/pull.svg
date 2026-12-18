@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 112" width="160" height="112">
+  <defs>
+    <linearGradient id="alloy" x1="0" y1="0" x2=".85" y2=".8">
+      <stop stop-color="#8A938B"/>
+      <stop offset=".28" stop-color="#EFF3ED"/>
+      <stop offset=".54" stop-color="#979F99"/>
+      <stop offset=".8" stop-color="#515A53"/>
+      <stop offset="1" stop-color="#939C97"/>
+    </linearGradient>
+    <linearGradient id="plate" x2="0" y2="1">
+      <stop stop-color="#888F8A"/>
+      <stop offset=".28" stop-color="#545A56"/>
+      <stop offset=".75" stop-color="#272B29"/>
+      <stop offset="1" stop-color="#424944"/>
+    </linearGradient>
+    <linearGradient id="rubber">
+      <stop stop-color="#1D201F"/>
+      <stop offset=".15" stop-color="#464E49"/>
+      <stop offset=".34" stop-color="#69706C"/>
+      <stop offset=".55" stop-color="#393F3C"/>
+      <stop offset=".91" stop-color="#171A19"/>
+      <stop offset="1" stop-color="#393E3A"/>
+    </linearGradient>
+    <linearGradient id="matcha">
+      <stop stop-color="#72906B"/>
+      <stop offset=".35" stop-color="#C3DABB"/>
+      <stop offset=".62" stop-color="#A8C3A0"/>
+      <stop offset="1" stop-color="#475E46"/>
+    </linearGradient>
+    <g id="grip" stroke-linejoin="round">
+      <path d="M-8-8V7Q0 11 8 7V-8Z" fill="url(#alloy)" stroke="#535A55"/>
+      <path d="M-11 1Q-11-2-7-2L7-2Q11-2 11 1V7Q8 19 10 36L12 42Q13 48 8 49Q0 52-8 49Q-13 48-12 42L-10 36Q-8 19-11 7Z" fill="url(#rubber)" stroke="#B4BEB6" stroke-opacity=".62"/>
+      <path d="M-10.7 2Q-1 6 10.7 2V6Q0 10-10.7 6ZM-10 36Q0 40 10 36L11.5 40Q1 45-11.5 40Z" fill="url(#matcha)"/>
+      <path d="M-9.6 12Q0 16 9.6 12M-9.2 17Q0 21 9.2 17M-9 22Q0 26 9 22M-9 27Q0 31 9 27M-9.1 32Q0 36 9.1 32" fill="none" stroke="#0A100D" stroke-opacity=".48" stroke-width="1.45"/>
+      <ellipse rx="11.4" ry="3.6" cy="47.3" fill="#151A17" stroke="#777F78" stroke-width=".8"/>
+      <ellipse rx="6.8" ry="1.8" cy="47.3" fill="#414944"/>
+    </g>
+  </defs>
+  <g transform="translate(77 54) scale(.96) rotate(-7) translate(-80 -55)">
+    <path d="M73 35L71 22Q70 13 79 12Q89 11 89 21L87 35" fill="none" stroke="#454C47" stroke-width="8"/>
+    <path d="M73 35L71 22Q70 13 79 12Q89 11 89 21L87 35" fill="none" stroke="url(#alloy)" stroke-width="6"/>
+    <path d="M70 21Q70 13 78 12" fill="none" stroke="#F4F7F2" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M74 30H86L88 42H72Z" fill="url(#rubber)" stroke="#404A42"/>
+    <path d="M43 60L37 53Q43 42 54 39L70 34H90L106 39Q117 42 123 53L117 60L99 54L88 51H72L61 54Z" fill="#171B19" stroke="#778179"/>
+    <path d="M39 50Q43 42 54 38L71 33Q80 30 89 33L106 38Q117 42 121 50L110 58Q104 53 99 52L90 50H70L61 52Q56 53 50 58Z" fill="url(#plate)" stroke="#A5ADA6" stroke-width=".85"/>
+    <path d="M46 45Q51 41 60 39L73 35Q80 33 87 35L100 39Q109 41 114 45" fill="none" stroke="#BEC6C0" stroke-linecap="round" stroke-width="1.2"/>
+    <path d="M63 44L72 41H88L97 44" fill="none" stroke="#232723" stroke-linecap="round" stroke-width="3.8"/>
+    <circle cx="80" cy="42" r="9.1" fill="#1A1F1B" stroke="#737D76"/>
+    <circle cx="80" cy="42" r="6.7" fill="url(#alloy)"/>
+    <path d="M76 42L78 38.5H82L84 42L82 45.5H78Z" fill="#3A423A"/>
+    <use href="#grip" transform="translate(44 55) rotate(35)"/>
+    <use href="#grip" transform="translate(116 55) rotate(-35)"/>
+  </g>
+</svg>

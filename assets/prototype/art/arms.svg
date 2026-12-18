@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 112" width="160" height="112">
+  <defs>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#D3DCD5"/><stop offset=".21" stop-color="#A1ABA3"/>
+      <stop offset=".4" stop-color="#F4F7F0"/><stop offset=".72" stop-color="#616A64"/><stop offset="1" stop-color="#343B36"/>
+    </linearGradient>
+    <linearGradient id="disc" x1=".2" x2=".8" y2="1">
+      <stop stop-color="#89928B"/><stop offset=".24" stop-color="#5C635E"/><stop offset=".65" stop-color="#343A35"/><stop offset="1" stop-color="#191E1B"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" x2="0" y2="1">
+      <stop stop-color="#8A928C"/><stop offset=".25" stop-color="#525854"/><stop offset=".7" stop-color="#202421"/><stop offset="1" stop-color="#121614"/>
+    </linearGradient>
+    <g id="plate">
+      <path d="M0-25H11a12 25 0 0 1 0 50H0Z" fill="url(#rim)" stroke="#A4AFA6" stroke-width=".8"/>
+      <path d="M7-25a12 25 0 0 1 0 50H4a12 25 0 0 0 0-50Z" fill="#92AC89"/>
+      <ellipse rx="12.5" ry="25" fill="url(#disc)" stroke="#929D93" stroke-width="1"/>
+      <ellipse rx="9" ry="19.5" fill="none" stroke="#1A201C" stroke-width="2"/>
+      <ellipse rx="6" ry="11" fill="url(#rim)" stroke="#859086" stroke-width=".7"/>
+    </g>
+  </defs>
+  <g transform="translate(80 56) rotate(-23)">
+    <rect x="39" y="-5.2" width="39" height="10.4" rx="4" fill="url(#bar)" stroke="#687269"/>
+    <use href="#plate" x="40"/>
+    <use href="#plate" x="30" transform="scale(1 .88)"/>
+    <path d="M-49 0H-33L-22-6L-10 0H10L22-6L33 0H43" fill="none" stroke="#323A35" stroke-width="10.5" stroke-linejoin="round"/>
+    <path d="M-49 0H-33L-22-6L-10 0H10L22-6L33 0H43" fill="none" stroke="#8D9990" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M-49-1.5H-33L-22-7.5L-10-1.5H10L22-7.5L33-1.5H43" fill="none" stroke="#D3DDD4" stroke-width="2.4" stroke-linejoin="round"/>
+    <use href="#plate" x="-45" transform="scale(1 .88)"/>
+    <use href="#plate" x="-56"/>
+    <rect x="-76" y="-5.3" width="23" height="10.6" rx="4" fill="url(#bar)" stroke="#555E59"/>
+    <ellipse cx="-75" rx="2.8" ry="5" fill="url(#disc)" stroke="#B2BDB4"/>
+  </g>
+</svg>
