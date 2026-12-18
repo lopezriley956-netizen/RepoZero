@@ -1,10 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'data/sqlite_workout_repository.dart';
 import 'data/workout_database.dart';
+import 'l10n/generated/strings.dart';
 import 'training/workout_controller.dart';
 
 class WorkoutScope extends InheritedNotifier<WorkoutController> {
@@ -21,9 +22,15 @@ class WorkoutScope extends InheritedNotifier<WorkoutController> {
 /// Owns one connection for the lifetime of the app. Rendering the brand
 /// screen does not depend on I/O, but no writes are enabled on failure.
 class StorageGate extends StatefulWidget {
-  const StorageGate({super.key, required this.open, required this.child});
+  const StorageGate({
+    super.key,
+    required this.open,
+    required this.loading,
+    required this.child,
+  });
 
   final Future<WorkoutDatabase> Function() open;
+  final Widget loading;
   final Widget child;
 
   @override
@@ -84,58 +91,34 @@ class _StorageGateState extends State<StorageGate> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_failed) {
-      return WorkoutScope(notifier: _controller, child: widget.child);
-    }
-    final dark = MediaQuery.platformBrightnessOf(context) == Brightness.dark;
-    return ColoredBox(
-      color: dark ? const Color(0xFF101210) : const Color(0xFFFAFAF8),
-      child: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  '暂时无法打开训练记录。为保护数据，已暂停写入。',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    inherit: false,
-                    fontSize: 16,
-                    color: dark
-                        ? const Color(0xFFF6F7F3)
-                        : const Color(0xFF1D1D1F),
+    if (_failed) {
+      final s = Strings.of(context);
+      return Scaffold(
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.lock_outline,
+                    size: 36,
+                    color: Theme.of(context).colorScheme.error,
                   ),
-                ),
-                const SizedBox(height: 16),
-                Semantics(
-                  button: true,
-                  child: GestureDetector(
-                    onTap: _connect,
-                    child: Container(
-                      constraints: const BoxConstraints(minHeight: 48),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFA8C3A0),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: const Text(
-                        '重试',
-                        style: TextStyle(
-                          inherit: false,
-                          fontSize: 16,
-                          color: Color(0xFF1D1D1F),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+                  const SizedBox(height: 16),
+                  Text(s.storageError, textAlign: TextAlign.center),
+                  const SizedBox(height: 24),
+                  FilledButton(onPressed: _connect, child: Text(s.retry)),
+                ],
+              ),
             ),
           ),
         ),
-      ),
-    );
+      );
+    }
+    final controller = _controller;
+    if (controller == null) return widget.loading;
+    return WorkoutScope(notifier: controller, child: widget.child);
   }
 }

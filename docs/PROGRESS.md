@@ -1,6 +1,6 @@
 # PureRep 当前进度
 
-更新于 2026-12-18 · **02-02 架构与数据库已通过独立复测**
+更新于 2026-12-18 · **02-03 主题、路由和国际化已通过独立复测，待确认体验**
 
 项目目录为 `D:\CoralWork\Information\gymapp`。用户是产品负责人，日常对接「PureRep · 00 项目总控」。各项工作由用户逐项启动。
 
@@ -10,10 +10,10 @@
 | 小组分工 | 四岗已确认并参与 00 | [职责与交接](../AGENTS.md) · [八项决定](DECISIONS.md) |
 | 00 项目初始化 | ✅ 已通过独立验收 | [00 交付清单](tasks/00.md) · [验收记录](QA.md) · [任务索引](ROADMAP.md) |
 | 01 产品设计 | 01-01、01-02、01-03 已验收 | [品牌](tasks/01-01.md) · [UI 规范](tasks/01-02.md) · [核心原型](tasks/01-03.md) |
-| 02 工程基础 | 02-01、02-02 已验收 | [环境和工程初始化](tasks/02-01.md) · [架构与数据库](tasks/02-02.md) |
+| 02 工程基础 | 02-01 至 02-03 已通过独立复测，02-03 待体验确认 | [环境和工程初始化](tasks/02-01.md) · [架构与数据库](tasks/02-02.md) · [主题、路由和国际化](tasks/02-03.md) |
 | 03 至 08 | 待启动 | [数据与迁移](DATABASE.md) · [待办](BACKLOG.md) |
 
-## 当前交付
+## 品牌与交互原型
 
 产品负责人已选定 [B 双片负形 P](../assets/brand/README.md)，确认保留[明暗两套 UI 规范](../assets/ui/README.md)。可在本地打开[组件预览](../assets/ui/preview.html)，查看[明暗对照](../assets/ui/preview.png)、[失败重试](../assets/ui/retry.png)和[键盘示例](../assets/ui/keyboard.png)。
 
@@ -21,18 +21,24 @@
 
 打开[核心原型](../assets/prototype/index.html)，可从首页的计划名称切换到「四分化训练」。[使用说明](../assets/prototype/README.md)列出胸、背、腿、肩臂各自的 A/B 动作与三条走查路径。另见[四分化首页](../assets/prototype/four-day.png)、[训练记录](../assets/prototype/training.png)、[进度选择](../assets/prototype/choice.png)和[验收记录](QA.md)。
 
-## 工程交付
+## 02-01 工程基线
 
-[02-01](tasks/02-01.md) 位于本地分支 `codex/02-01-flutter-baseline`，基于 01-03 提交 `a3ad6f9`。采用 [D13](DECISIONS.md) 的开发标识与最低版本。已配置 Flutter 3.50.3、Dart 3.14.3 和 Android 工具链。见[运行步骤](../README.md)、[品牌首屏](../lib/main.dart)和[基础测试](../test/widget_test.dart)。
+[02-01](tasks/02-01.md) 位于本地分支 `codex/02-01-flutter-baseline`，基于 01-03 提交 `a3ad6f9`。采用 [D13](DECISIONS.md) 的开发标识与最低版本。已配置 Flutter 3.50.3、Dart 3.14.3 和 Android 工具链。见[运行步骤](../README.md)、[品牌首屏](../lib/ui/appearance.dart)和[基础测试](../test/widget_test.dart)。
 
-[独立验收](QA.md)通过格式、静态分析、3 项组件测试及 Android 调试构建、安装与重启。Android 7.0 模拟器实测[浅色](evidence/02-01/android-light.png)与[深色](evidence/02-01/android-dark.png)。应用仅显示品牌首屏，训练流程仍在浏览器原型中。iOS 只核查工程配置与图标，真机与调试提示见[待办](BACKLOG.md)。
+[独立验收](QA.md)通过格式、静态分析、3 项组件测试及 Android 调试构建、安装与重启。Android 7.0 模拟器实测[浅色](evidence/02-01/android-light.png)与[深色](evidence/02-01/android-dark.png)。02-01 的范围只到品牌首屏。iOS 只核查工程配置与图标，真机与调试提示见[待办](BACKLOG.md)。
 
-## 当前工程
+## 02-02 数据层
 
 [02-02](tasks/02-02.md) 在 `codex/02-02-architecture-database` 接入 [SQLite 与训练仓储](DATABASE.md)。已实现按组提交、重试去重、活动训练恢复和 v1 到 v2 的保护性升级。项目测试 22/22，独立复测 8/8，见[验收记录](QA.md)。
 
-Android 16 真机验证首屏和隔离合成库的强退恢复，已恢复正常入口并清理样例。之后修复了错误索引造成混读的风险，最终包已在 Android 7.0 模拟器验证。真机复核最终修复与 iOS 构建仍见[待办](BACKLOG.md)。当前应用保留品牌首屏，训练页面尚未接入。
+Android 16 真机验证首屏和隔离合成库的强退恢复，已恢复正常入口并清理样例。之后修复了错误索引造成混读的风险，最终包已在 Android 7.0 模拟器验证。真机复核最终修复与 iOS 构建仍见[待办](BACKLOG.md)。此阶段仅接入数据层。
+
+## 02-03 当前交付
+
+[主题、路由和国际化](tasks/02-03.md) 在 `codex/02-03-theme-routing-i18n` 接入三入口、明暗主题、中英文以及 kg/lb 和日期显示。启动时本地数据库就绪后进入[训练首页](evidence/02-03/train-zh.png)。可选上肢 A 或下肢 A，勾选动作，按系统返回后从[计划](evidence/02-03/plans-zh.png)或[我的](evidence/02-03/display-en.png)恢复[原训练进度](evidence/02-03/resumed-en.png)。
+
+正式测试 30/30，独立复测 13/13，含 160 组继续条布局。[Android 7.0 模拟器](QA.md)实测启动、重启、滚动后最小化、[窄屏大字](evidence/02-03/narrow-zh.png)和跨页继续。示例不写入训练历史，重启会清除示例和临时偏好。本次没有连接 Android 真机，未运行 iOS。
 
 ## 下一项交接
 
-[02-03 主题、路由和国际化](tasks/02-03.md)等待产品负责人单独启动。
+等待产品负责人确认 02-03 体验。下一项为 [03-01 分化训练首页](tasks/03-01.md)，须由产品负责人单独启动。

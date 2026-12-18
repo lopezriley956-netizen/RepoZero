@@ -1,9 +1,13 @@
-import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sqflite/sqflite.dart';
 
 import 'data/workout_database.dart';
+import 'l10n/generated/strings.dart';
 import 'storage_gate.dart';
+import 'ui/app_shell.dart';
+import 'ui/appearance.dart';
+import 'ui/preferences.dart';
+import 'ui/sample_training.dart';
 
 void main() => runApp(PureRepApp(openStorage: _openStorage));
 
@@ -12,74 +16,56 @@ Future<WorkoutDatabase> _openStorage() async => WorkoutDatabase.open(
   '${await getDatabasesPath()}/purerep.db',
 );
 
-class PureRepApp extends StatelessWidget {
-  const PureRepApp({super.key, this.openStorage});
+class PureRepApp extends StatefulWidget {
+  const PureRepApp({super.key, this.openStorage, this.previewApp = false})
+    : assert(openStorage == null || !previewApp);
 
-  /// Preview and isolated test entry points never open the user's database.
+  // 独立存储探针只展示品牌。界面测试可显式预览，不会打开用户数据库。
   final Future<WorkoutDatabase> Function()? openStorage;
+  final bool previewApp;
 
   @override
-  Widget build(BuildContext context) {
-    return WidgetsApp(
-      title: 'PureRep',
-      color: const Color(0xFF466B40),
-      debugShowCheckedModeBanner: false,
-      builder: (context, child) => openStorage == null
-          ? const _LaunchScreen()
-          : StorageGate(open: openStorage!, child: const _LaunchScreen()),
-    );
-  }
+  State<PureRepApp> createState() => _PureRepAppState();
 }
 
-class _LaunchScreen extends StatelessWidget {
-  const _LaunchScreen();
+class _PureRepAppState extends State<PureRepApp> {
+  final activeSample = ValueNotifier<SampleSession?>(null);
+  var preferences = const Preferences();
+
+  @override
+  void dispose() {
+    activeSample.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final dark = MediaQuery.platformBrightnessOf(context) == Brightness.dark;
-    final background = dark ? const Color(0xFF101210) : const Color(0xFFFAFAF8);
-    final ink = dark ? const Color(0xFFF6F7F3) : const Color(0xFF1D1D1F);
-    final overlay = dark
-        ? SystemUiOverlayStyle.light
-        : SystemUiOverlayStyle.dark;
-
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: overlay.copyWith(statusBarColor: const Color(0x00000000)),
-      child: ColoredBox(
-        color: background,
-        child: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Image.asset(
-                    'assets/brand/purerep-brand.png',
-                    width: 88,
-                    height: 88,
-                    excludeFromSemantics: true,
-                  ),
-                  const SizedBox(height: 16),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      'PureRep',
-                      style: TextStyle(
-                        inherit: false,
-                        fontSize: 32,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -1,
-                        color: ink,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+    final open = widget.openStorage;
+    return MaterialApp(
+      title: 'PureRep',
+      debugShowCheckedModeBanner: false,
+      themeMode: preferences.theme,
+      theme: lightTheme,
+      darkTheme: darkTheme,
+      locale: preferences.locale,
+      supportedLocales: Strings.supportedLocales,
+      localizationsDelegates: Strings.localizationsDelegates,
+      // 让首页和 push 出来的训练页共享同一存储控制器，同时保护开库失败路径。
+      builder: (context, navigator) {
+        if (open == null) return navigator!;
+        return StorageGate(
+          open: open,
+          loading: const BrandScreen(),
+          child: navigator!,
+        );
+      },
+      home: open == null && !widget.previewApp
+          ? const BrandScreen()
+          : AppShell(
+              active: activeSample,
+              preferences: preferences,
+              onChanged: (value) => setState(() => preferences = value),
             ),
-          ),
-        ),
-      ),
     );
   }
 }

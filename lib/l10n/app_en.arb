@@ -1,0 +1,66 @@
+{
+  "@@locale": "en",
+  "train": "Train",
+  "plans": "Plans",
+  "me": "Me",
+  "example": "Sample workout",
+  "demoInfo": "This sample won’t appear in your history.",
+  "protected": "Your unfinished workout is safe. This sample leaves it unchanged.",
+  "upperLower": "Upper / Lower",
+  "ppl": "Push / Pull / Legs",
+  "bodyPart": "Four-day split",
+  "split4": "Chest, back, legs, shoulders & arms",
+  "split3": "Push, pull, legs",
+  "split2": "Upper body, lower body",
+  "recommend4": "4 days a week",
+  "recommend3": "3 days a week",
+  "planSamples": "Sample plans",
+  "planHint": "Keep the same rotation even when a new week begins.",
+  "upper": "Upper A",
+  "lower": "Lower A",
+  "upperFocus": "Chest, back, shoulders & arms",
+  "lowerFocus": "Quads, glutes & hamstrings",
+  "next": "Up next",
+  "resume": "Resume workout",
+  "inProgress": "In progress",
+  "finish": "End sample",
+  "minimize": "Minimize workout",
+  "selectHint": "Tap an exercise to check it off, then try resuming the workout.",
+  "bench": "Barbell bench press",
+  "row": "Seated cable row",
+  "press": "Seated dumbbell shoulder press with a neutral grip",
+  "squat": "Barbell back squat",
+  "hinge": "Romanian deadlift",
+  "curl": "Lying leg curl",
+  "display": "Display",
+  "language": "Language",
+  "appearance": "Appearance",
+  "system": "System",
+  "light": "Light",
+  "dark": "Dark",
+  "unit": "Weight unit",
+  "dateFormat": "Date format",
+  "preview": "Preview",
+  "sessionOnly": "Changes reset when you restart the app.",
+  "storageError": "Couldn’t open your training log. Saving is paused to protect your data.",
+  "retry": "Retry",
+  "progress": "{done} of {total} exercises done",
+  "@progress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reps": "{count} reps",
+  "@reps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

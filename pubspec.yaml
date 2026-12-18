@@ -9,6 +9,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.3
+  material_ui: ^1.14.0
   sqflite: ^2.4.7
 
 dev_dependencies:
@@ -27,5 +31,8 @@ hooks:
         default: sqlite3
 
 flutter:
+  uses-material-design: true
+  generate: true
   assets:
     - assets/brand/purerep-brand.png
+    - assets/equipment/

@@ -26,7 +26,7 @@
 | [ValueNotifier](https://api.flutter.dev/flutter/foundation/ValueNotifier-class.html) 与 [Riverpod 3.5.0](https://pub.dev/packages/flutter_riverpod) | 两者都需从持久层恢复。前者用不可变快照替换旧值，后者可组织多个异步数据源 | 前者随 Flutter SDK 维护，BSD 三条款。后者由 Riverpod 社区维护，[MIT](https://pub.dev/packages/flutter_riverpod/license)，支持替换提供者测试 | 当前只有一个活动训练，选择 ValueNotifier，直接注入仓储 |
 | [sqflite 2.4.7](https://pub.dev/packages/sqflite) 与 [Drift 2.36.0](https://pub.dev/packages/drift) | 均可用 SQLite 事务和迁移。sqflite 明写 SQL，Drift 可生成类型化查询和迁移辅助代码 | sqflite 由 tekartik 维护，[BSD 两条款](https://pub.dev/packages/sqflite/license)。Drift 由 simonbinder.eu 维护，[MIT](https://pub.dev/packages/drift/license)。两者均有近期版本。前者要自行覆盖 SQL 约束，后者的类型化方案需维护生成流程 | 选择 sqflite，生产 Android 与 iOS 共用接口，单独维护真实文件库测试 |
 | [sqflite_common_ffi 2.4.8](https://pub.dev/packages/sqflite_common_ffi) 与仅模拟仓储 | 文件库能验证主外键、关闭重开、回滚和只读保护，模拟仓储适合测试反馈顺序 | tekartik 维护，[BSD 两条款](https://pub.dev/packages/sqflite_common_ffi/license)。开发依赖经 [sqlite3 3.9.3](https://pub.dev/packages/sqlite3)（MIT）加载系统 SQLite | 选择前者用于 Windows 测试，配置 `winsqlite3`。移动端使用原生插件，仍须在设备验证 |
-| Flutter Navigator 与 [go_router 18.2.1](https://pub.dev/packages/go_router) | 两者都要在页面之外保存活动训练，返回页面时从同一控制器读数 | Navigator 随 SDK 维护。go_router 由 Flutter 团队维护，[BSD 三条款](https://pub.dev/packages/go_router/license)，适合声明式路径、重定向和深链 | 02-02 不引入路由依赖。[02-03](tasks/02-03.md) 用返回栈与跨页面继续训练场景决定 |
+| Flutter Navigator 与 [go_router 18.2.1](https://pub.dev/packages/go_router) | 两者都要在页面之外保存活动训练，返回页面时从同一控制器读数 | Navigator 随 SDK 维护。go_router 由 Flutter 团队维护，[BSD 三条款](https://pub.dev/packages/go_router/license)，适合声明式路径、重定向和深链 | [02-03](tasks/02-03.md) 已选用内置 Navigator 验证返回与跨页继续 |
 
 ### 启动及数据流
 
@@ -35,9 +35,28 @@
 3. [WorkoutRepository](../lib/training/workout_repository.dart) 定义输入、回执及冲突。[SQLite 实现](../lib/data/sqlite_workout_repository.dart) 处理持久化和重试。[数据库入口](../lib/data/workout_database.dart) 拥有结构校验与版本升级。界面无须自行拼装 SQL、进行升级或判断数据库异常。
 4. Android 显式关闭应用自动备份。迁移至其他设备、iOS 系统备份行为及显式导入导出在对应任务复核。此阶段没有实现业务页面、自动云同步或用户文件导入。
 
+## 02-03 导航、主题和国际化
+
+按 [D17](DECISIONS.md) 使用 Flutter 内置 Navigator。三页加一次训练只需要一层返回栈。当前没有需要重定向的深链，不再引入路由库。
+
+| 操作 | 状态和结果 |
+| --- | --- |
+| 冷启动 | [应用入口](../lib/main.dart)打开私有数据库。`MaterialApp.builder` 把 [StorageGate](../lib/storage_gate.dart) 放在 Navigator 之上。读取完成前只显示品牌。失败时隐藏所有入口，显示保护提示和重试。成功后所有路由共享一个 WorkoutScope |
+| 切页和返回 | [主界面](../lib/ui/app_shell.dart)用 IndexedStack 保留三个页面的滚动位置。计划和我的接到系统返回时回到训练首页。训练首页的返回交给平台 |
+| 开始和最小化 | 选上肢 A 或下肢 A 时，先在应用级 ValueNotifier 中保存训练日与勾选集合，再打开 `/sample`。连续触摸只入栈一次。训练页收起底栏。系统返回或顶部箭头回到来源页，三个主页面共用继续条 |
+| 恢复和结束 | 继续时按同一对象恢复训练日与勾选。结束示例才清除该对象，重启时示例自然失效。SQLite 中若有未完成训练，只在首页提示已恢复，示例操作不调用仓储。真实组记录与恢复入口另按 [03-03](tasks/03-03.md) 验收 |
+| 显示偏好 | [显示页](../lib/ui/display_page.dart)更新运行期偏好。默认中文、跟随系统、kg、年-月-日。明暗主题共用[设计取值](../assets/ui/tokens.css)。[显示转换](../lib/ui/preferences.dart)直接从原始 Weight 换算，日期基于固定的开始日文本，切换格式不重新计算时区 |
+
+### 文案、依赖和资源
+
+- [中文](../lib/l10n/app_zh.arb)与[英文](../lib/l10n/app_en.arb)为文案源，参数类型在英文模板中定义。按 [l10n.yaml](../l10n.yaml) 运行 `flutter gen-l10n`。将[生成目录](../lib/l10n/generated/)与文案一同提交，避免没有生成文件时无法分析。生成代码不手改。
+- 依赖以 [pubspec.lock](../pubspec.lock) 锁定的版本为准。Flutter SDK 自带 `flutter_localizations`。Flutter 团队维护 [material_ui 1.14.0](https://pub.dev/packages/material_ui/versions/1.14.0) 及其间接依赖 [cupertino_ui 1.1.8](https://pub.dev/packages/cupertino_ui/versions/1.1.8)。Dart 团队维护 [intl 0.20.3](https://pub.dev/packages/intl/versions/0.20.3)。均随 SDK 或包提供 BSD 三条款许可。本次按本机锁定包的仓库、问题跟踪和许可文件核对，升级后重新生成文案并回归中英文界面。
+- 使用系统字体。Material Icons 由 Google 提供，通过 Flutter SDK 的 `uses-material-design` 打包，随附 `materialicons_license.txt` 标明 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。保留图标来源和授权说明，公开前复核再分发材料。
+- [品牌图形](../assets/brand/README.md)与[原创器械源稿](../assets/prototype/art/)沿用设计阶段成果。[导出脚本](../tools/export-equipment.cjs)通过本机 Node、Playwright 和 Chrome 离线输出四张[透明 PNG](../assets/equipment/)。它们随应用打包。运行和构建应用无需浏览器。
+
 ## 后续模块职责
 
-按用户操作划分责任，具体目录、接口和库留给架构阶段。先用 [核心原型](tasks/01-03.md) 核对交互。
+按用户操作划分责任。各期实现以 [核心原型](tasks/01-03.md) 与本期已确认的决策为依据。
 
 | 责任范围 | 负责的操作 | 需要守住的边界 |
 | --- | --- | --- |
@@ -56,14 +75,14 @@
 
 1. **输入**包含本次训练、动作、目标组及用户确认的重量、单位和次数。区分上次记录的预填值与本次完成状态。
 2. **成功**后能读回该组。若动作已开启自动休息，按 [计时规则](tasks/03-04.md) 启动倒计时。
-3. **异常**覆盖快速重复点击、保存失败和进程中断。界面应能分辨已保存和待处理的内容。重试与恢复应避免重复记录，失败时的提示和计时处理待原型确认。
+3. **异常**覆盖快速重复点击、保存失败和进程中断。界面应能分辨已保存和待处理的内容。重试与恢复应避免重复记录，保存失败时保留输入并显示重试，写入成功后才启动休息。
 4. **验收**记录重现步骤、恢复前后组数与数值、测试结果。发现数据丢失、核心流程失败或缺少关键验收证据时，独立测试岗暂停通过，原负责人修复或补证，测试岗按[验收规则](QA.md)复测。
 
 ## 待决策与验证
 
 | 任务 | 要回答的问题 | 决策依据 |
 | --- | --- | --- |
-| [02-03](tasks/02-03.md) | 路由、主题和国际化如何配合？ | 验证页面切换与返回、语言切换、单位和日期显示，训练流程接入后复测最小化与恢复 |
+| [03-03](tasks/03-03.md) | 如何从运行期示例过渡到真实训练？ | 让继续条与训练页面绑定同一持久化快照，复测最小化、强退、重复保存、恢复和一次性结束 |
 | [05-04](tasks/05-04.md)、[07-01](tasks/07-01.md) | Android 通知栏和 iOS 灵动岛可支持哪些休息计时操作？ | 按设备和系统记录前后台、锁屏、拒绝权限及不支持时的行为，真机验证后再定支持范围 |
 
 重大架构或兼容性取舍由总控汇总给产品负责人确认，结论写入 [决策记录](DECISIONS.md)。开放源代码的具体协议及对外发布仍待另行决定。

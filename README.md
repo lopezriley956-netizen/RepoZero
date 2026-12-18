@@ -19,7 +19,15 @@
 | 已定选择与未决事项 | [决策记录](docs/DECISIONS.md) · [待办](docs/BACKLOG.md) |
 | 如何判定任务完成 | [验收规则与记录](docs/QA.md) · [变更记录](CHANGELOG.md) |
 
-当前 Flutter 工程已接入本地 SQLite。启动时打开数据库并恢复未完成训练，界面仍为双片 P 和 PureRep 字标。打开失败会暂停写入并提供重试。可查看 Android 7.0 模拟器的[浅色首屏](docs/evidence/02-01/android-light.png)与[深色首屏](docs/evidence/02-01/android-dark.png)。训练、计划和四分化流程可通过[浏览器原型](assets/prototype/index.html)体验。原型使用合成数据。开源时间与许可证待确认。
+## 体验当前版本
+
+应用启动时显示双片 P，打开本地 SQLite 并恢复已有记录后进入[训练首页](docs/evidence/02-03/train-zh.png)。若打开失败，会暂停写入并显示重试。
+
+1. 点「上肢 A」或「下肢 A」，[勾选一个动作](docs/evidence/02-03/checked-zh.png)。点左上角箭头或按系统返回，查看[计划页的继续训练条](docs/evidence/02-03/plans-zh.png)。
+2. 在「我的」切换[中英文、主题和重量单位](docs/evidence/02-03/display-en.png)，向下滚动可[切换日期格式](docs/evidence/02-03/preview-en.png)。点击继续训练，[原有勾选仍然保留](docs/evidence/02-03/resumed-en.png)。
+3. 向下滚动并点「结束示例」回到来源页。本期动作用于演示，勾选不写入训练历史。重启后清除示例和临时偏好。本机原有训练记录保留。
+
+计划页展示二、三、四分化样例。试用切换计划、A/B 轮换和进度选择可打开[浏览器原型](assets/prototype/index.html)。另有[上下肢二分化的验证分支](https://github.com/lopezriley956-netizen/RepoZero/tree/codex/prototype-split-validation)。正式计划管理按 [03-05](docs/tasks/03-05.md) 验收。开源时间与许可证待确认。
 
 ## 运行 Flutter 工程
 
@@ -48,12 +56,13 @@ flutter --no-version-check --version
 dart --version
 flutter doctor -v
 flutter pub get
+flutter gen-l10n
 dart format --output=none --set-exit-if-changed lib test tool
 flutter analyze
 flutter test
 ```
 
-[训练读写测试](test/workout_test.dart)和[迁移测试](test/migration_test.dart)会在独立临时目录生成合成文件库。Windows 使用系统的 `winsqlite3.dll`，其他桌面系统需有可加载的 SQLite 动态库。应用内的数据库由 sqflite 访问。
+[界面与导航测试](test/navigation_test.dart)使用示例与独立的内存 SQLite 库。[训练读写测试](test/workout_test.dart)和[迁移测试](test/migration_test.dart)会在独立临时目录生成合成文件库。Windows 使用系统的 `winsqlite3.dll`，其他桌面系统需有可加载的 SQLite 动态库。应用内的数据库由 sqflite 访问。
 
 ### Android 调试启动
 
@@ -65,7 +74,7 @@ flutter build apk --debug
 flutter run --debug -d <设备ID>
 ```
 
-将最后一行的 `<设备ID>` 替换为设备列表中的 Android 目标。调试包位于 `build/app/outputs/flutter-apk/app-debug.apk`。看到品牌首屏后按 `q` 退出，再从设备桌面的 PureRep 图标打开，核对两次启动结果。工程没有配置发布签名。
+将最后一行的 `<设备ID>` 替换为设备列表中的 Android 目标。调试包位于 `build/app/outputs/flutter-apk/app-debug.apk`。等品牌页切入训练首页后按 `q` 退出，再从设备桌面的 PureRep 图标打开，核对两次均能进入首页。工程没有配置发布签名。
 
 ### 可选的 Android 强退测试
 

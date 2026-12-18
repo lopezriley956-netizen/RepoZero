@@ -47,8 +47,9 @@ void main() {
       platform.platformBrightnessTestValue = Brightness.light;
       await tester.pumpWidget(const PureRepApp());
 
-      Color pageColor() =>
-          tester.widget<ColoredBox>(find.byType(ColoredBox)).color;
+      Color pageColor() => tester
+          .widget<ColoredBox>(find.byKey(const Key('launch-screen')))
+          .color;
       Color? titleColor() =>
           tester.widget<Text>(find.text('PureRep')).style?.color;
 
