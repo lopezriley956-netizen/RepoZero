@@ -19,4 +19,54 @@
 | 已定选择与未决事项 | [决策记录](docs/DECISIONS.md) · [待办](docs/BACKLOG.md) |
 | 如何判定任务完成 | [验收规则与记录](docs/QA.md) · [变更记录](CHANGELOG.md) |
 
-设计预览可在本地浏览器中打开，使用合成数据。Flutter 工程、构建与运行说明由 [02-01](docs/tasks/02-01.md) 在验证开发环境后补充。开源时间与许可证待确认。
+当前 Flutter 工程只显示双片 P 和 PureRep 字标，用于核对启动、系统明暗与字号。可查看 Android 7.0 模拟器的[浅色首屏](docs/evidence/02-01/android-light.png)与[深色首屏](docs/evidence/02-01/android-dark.png)。要试用训练、计划和四分化流程，请在本地浏览器打开[核心原型](assets/prototype/index.html)。原型使用合成数据。开源时间与许可证待确认。
+
+## 运行 Flutter 工程
+
+在仓库根目录操作。基线使用 Flutter 3.50.3 稳定版（含 Dart 3.14.3），Android 与 iOS 开发标识均为 `dev.purerep.app`。支持范围和工具清单见 [02-01](docs/tasks/02-01.md)。
+
+新环境从 [Flutter SDK 归档](https://docs.flutter.dev/install/archive)安装对应版本，将 `flutter/bin` 加入 PATH。Android 端按[官方配置步骤](https://docs.flutter.dev/platform-integration/android/setup)准备 JDK 17、Android SDK Platform 36、Build Tools 36.0.0、Platform Tools、命令行工具和 NDK 28.2.13676358。按需阅读并接受所需组件的许可。首次构建需要联网获取 Gradle 及依赖。
+
+建议先用 Android Studio 的 SDK Manager 安装指定版本的 NDK。Windows 的 Command-line Tools 24.0 如果自动安装时出现 `Package ndk not found`，可在设置好 `ANDROID_HOME` 后用 PowerShell 运行以下命令。引号保留完整包名。
+
+```powershell
+& "$env:ANDROID_HOME\cmdline-tools\latest\bin\android.exe" --no-metrics "--sdk=$env:ANDROID_HOME" sdk install "ndk;28.2.13676358"
+```
+
+本机如已有此次安装的 `.tooling`，在 PowerShell 中先执行下行命令即可使用隔离的 Flutter、Android SDK 和缓存。该脚本只影响当前会话。使用系统 SDK 时跳过此步。
+
+```powershell
+. .\tools\use-local-sdk.ps1
+```
+
+如果下载 Flutter 引擎时连接反复超时，可按 [Flutter 镜像指南](https://docs.flutter.dev/community/china)确认信任的下载源。本次在 PowerShell 里临时设置了 `$env:FLUTTER_STORAGE_BASE_URL = 'https://storage.flutter-io.cn'`。仅网络受限时按需使用，关闭该会话后失效。
+
+### 基础检查
+
+```sh
+flutter --no-version-check --version
+dart --version
+flutter doctor -v
+flutter pub get
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze
+flutter test
+```
+
+### Android 调试启动
+
+最低 Android 7.0（API 24）。启动一个支持的 Android 虚拟设备，或连接已授权 USB 调试的测试手机。本机已准备的模拟器名为 `PureRep_API_24`，可先执行 `flutter emulators --launch PureRep_API_24`。等待系统启动完成。
+
+```sh
+flutter devices
+flutter build apk --debug
+flutter run --debug -d <设备ID>
+```
+
+将最后一行的 `<设备ID>` 替换为设备列表中的 Android 目标。调试包位于 `build/app/outputs/flutter-apk/app-debug.apk`。看到品牌首屏后按 `q` 退出，再从设备桌面的 PureRep 图标打开，核对两次启动结果。工程没有配置发布签名。
+
+### iOS 构建条件
+
+最低 iOS 15.0。在配备 Xcode、命令行工具和 iOS 模拟器运行时的 Mac 上按 [Flutter iOS 配置说明](https://docs.flutter.dev/platform-integration/ios/setup)准备环境，按插件要求安装 CocoaPods。执行上述基础检查后，启动模拟器，运行 `flutter build ios --simulator --debug` 和 `flutter run -d <模拟器ID>`。从 `ios/Runner.xcworkspace` 运行 RunnerTests。
+
+真机还需在 Xcode 配置开发团队、可注册的标识和签名，完成信任与适用的开发者模式设置。开发标识能否注册须另行确认。Windows 本轮仅核对 iOS 工程文件与图标，未编译或启动 iOS 应用。

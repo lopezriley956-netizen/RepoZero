@@ -1,6 +1,6 @@
 # PureRep 当前进度
 
-更新于 2026-12-18 · **01-03 核心交互原型已确认并通过独立设计验收**
+更新于 2026-12-18 · **02-01 环境和工程初始化已通过独立验收**
 
 项目目录为 `D:\CoralWork\Information\gymapp`。用户是产品负责人，日常对接「PureRep · 00 项目总控」。各项工作由用户逐项启动。
 
@@ -10,7 +10,8 @@
 | 小组分工 | 四岗已确认并参与 00 | [职责与交接](../AGENTS.md) · [八项决定](DECISIONS.md) |
 | 00 项目初始化 | ✅ 已通过独立验收 | [00 交付清单](tasks/00.md) · [验收记录](QA.md) · [任务索引](ROADMAP.md) |
 | 01 产品设计 | 01-01、01-02、01-03 已验收 | [品牌](tasks/01-01.md) · [UI 规范](tasks/01-02.md) · [核心原型](tasks/01-03.md) |
-| 02 至 08 | 待启动 | [技术架构](ARCHITECTURE.md) · [数据与迁移](DATABASE.md) · [待办](BACKLOG.md) |
+| 02 工程基础 | 02-01 已验收，02-02、02-03 待启动 | [环境和工程初始化](tasks/02-01.md) · [技术架构](ARCHITECTURE.md) |
+| 03 至 08 | 待启动 | [数据与迁移](DATABASE.md) · [待办](BACKLOG.md) |
 
 ## 当前交付
 
@@ -20,6 +21,12 @@
 
 打开[核心原型](../assets/prototype/index.html)，可从首页的计划名称切换到「四分化训练」。[使用说明](../assets/prototype/README.md)列出胸、背、腿、肩臂各自的 A/B 动作与三条走查路径。另见[四分化首页](../assets/prototype/four-day.png)、[训练记录](../assets/prototype/training.png)、[进度选择](../assets/prototype/choice.png)和[验收记录](QA.md)。
 
+## 工程交付
+
+[02-01](tasks/02-01.md) 位于本地分支 `codex/02-01-flutter-baseline`，基于 01-03 提交 `a3ad6f9`。采用 [D13](DECISIONS.md) 的开发标识与最低版本。已配置 Flutter 3.50.3、Dart 3.14.3 和 Android 工具链。见[运行步骤](../README.md)、[品牌首屏](../lib/main.dart)和[基础测试](../test/widget_test.dart)。
+
+[独立验收](QA.md)通过格式、静态分析、3 项组件测试及 Android 调试构建、安装与重启。Android 7.0 模拟器实测[浅色](evidence/02-01/android-light.png)与[深色](evidence/02-01/android-dark.png)。应用仅显示品牌首屏，训练流程仍在浏览器原型中。iOS 只核查工程配置与图标，真机与调试提示见[待办](BACKLOG.md)。
+
 ## 下一项交接
 
-[02-01 环境和工程初始化](tasks/02-01.md)等待产品负责人单独启动。当前交付为浏览器原型，尚无 Flutter 工程或安装包。
+[02-02 架构与数据库](tasks/02-02.md)等待产品负责人单独启动。尚未进行状态管理、数据库访问和路由选型。

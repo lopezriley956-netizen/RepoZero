@@ -95,3 +95,36 @@ B 在 24 px 保留 P 内孔，48 px 圆裁切完整，单色底部开口可辨�
 ### 未验证边界
 
 Flutter/SQLite 真持久化、系统键盘、读屏焦点、Android/iOS 真机、后台通知、锁屏能力和真实平台计时留待对应工程任务。原型数据写入标签页 sessionStorage，刷新和模拟中断用于展示流程，不代表最终数据库行为。
+
+## 02-01 环境和工程初始化 · 2026-12-18
+
+**独立验收通过，3 项验收场景均符合。** 在 `codex/02-01-flutter-baseline` 上，从 01-03 提交 `a3ad6f9` 的干净工作区开始。环境版本见[任务卡](tasks/02-01.md)，复现步骤见 [README](../README.md)。此次仅验证 Flutter 品牌首屏，没有接入真实训练数据。
+
+### 环境与基础测试
+
+| 场景 | 操作和结果 |
+| --- | --- |
+| 设备条件 | `flutter doctor -v` 确认 Flutter、Android 工具链、JDK、许可和 API 24 模拟器。Visual Studio 缺失只影响 Windows 桌面目标。未连接 Android 真机 |
+| 格式与分析 | 初查 `package:flutter/material.dart` 有两处弃用提示，首屏改用 Flutter 基础组件。独立执行 `dart format --output=none --set-exit-if-changed lib test`，2 个文件、0 个改动。`flutter analyze --no-pub` 无问题 |
+| 组件测试 | 独立执行 `flutter test --no-pub --reporter expanded`，3/3 通过。检查双片 P 和单一品牌语义、明暗切换的底色与字色、320 × 568 双倍字号。加 `--no-version-check` 后复跑分析和测试也通过 |
+| 双端配置 | 独立核查 [D13](DECISIONS.md) 的应用标识与最低版本。Android 五种常规密度图和自适应路径、Flutter 352 px 图形、iOS 的 19 个图标槽位（15 张不透明 RGB 文件）和三张启动图均符合预期。原有设计资源保留 |
+| 构建恢复 | 首次 Gradle 构建时，`sdkmanager` 兼容命令将 NDK 包名拆开，报 `Package ndk not found`。改为使用 Android CLI 显式安装 `ndk;28.2.13676358`，独立确认修订号 |
+
+### Android 启动与恢复
+
+2026-12-18 在新建的 `PureRep_API_24` 模拟器上测试。NDK 补齐后，Google 存储下载引擎时超时。停止本项目专用 Gradle 守护进程，按 [README](../README.md) 临时使用 CFUG 镜像重试。三种架构的引擎 JAR 均与 Google 存储对象的 MD5 一致。
+
+1. 执行 `flutter --no-version-check build apk --debug --no-pub`，构建成功。`aapt dump badging` 确认 `dev.purerep.app`、PureRep、0.1.0+1，最低 API 24，编译及目标 API 36，含 arm64-v8a、armeabi-v7a、x86_64。
+2. 先查 `pm path dev.purerep.app`，确认尚未安装。使用 `flutter run --debug --no-pub --no-resident -d <设备ID> --use-application-binary=build/app/outputs/flutter-apk/app-debug.apk` 安装并启动。[首次启动](evidence/02-01/android-light.png)显示双片 P 和 PureRep。前台为 MainActivity。
+3. 在该模拟器内执行 `am force-stop dev.purerep.app`，确认进程退出。执行 `am start -W -n dev.purerep.app/.MainActivity`，状态为 ok，新进程回到前台。首次和重启截屏 SHA-256 均为 `814da50aa53f96d9c16c8661892174ef4950490dffb87c4e3e3d9db0370fe290`。
+4. 该镜像不支持 `cmd uimode`。在专用模拟器临时修改夜间设置，首次过早重启仍为日间。等待设置写入后重启，`dumpsys uimode` 报告 `mNightMode=2`、`mCurUiMode=0x21`，实测[深色首屏](evidence/02-01/android-dark.png)。删除临时设置，重启确认原值为空、日间模式恢复，应用仍可启动。
+
+### 独立复测
+
+独立测试岗按上述步骤重新构建、安装、启动并强停重启，命令均成功。调试包为 141,591,173 字节，SHA-256 为 `b0accc6db9ef8024556247096ffc796e72bb88e346de6ab1c9e0e4c30a06ed2b`。确认进程退出后从 MAIN / LAUNCHER 重开，状态 ok，进程号改变，MainActivity 回到前台。两次截图去除系统栏后逐像素一致。复核浅色背景为 `#FAFAF8`，深色为 `#101210`。未见应用崩溃、无响应或 Flutter 异常。
+
+调试启动日志出现跳帧及 `Impeller opt-out deprecated` 提示。工程、APK 清单和启动命令均未显式关闭 Impeller。[Flutter 渲染说明](https://docs.flutter.dev/perf/impeller)指出 API 29 以下设备会回退到原有渲染器。本次未见显示异常，后续在新系统及真机复查。
+
+### 验证边界
+
+iOS 仅检查项目配置和资源。Windows 上未编译 iOS，未执行 RunnerTests，也未验证 iOS 模拟器或任何真机。组件语义断言尚需配合实际读屏软件复核。训练功能、存储与路由仍按各自任务验收。

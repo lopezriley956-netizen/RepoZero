@@ -1,6 +1,14 @@
 # PureRep 技术架构
 
-00 阶段记录技术共识和设计问题。工程初始化见 [02-01](tasks/02-01.md)，架构选型见 [02-02](tasks/02-02.md)。实际进展见[项目进度](PROGRESS.md)。
+工程初始化见 [02-01](tasks/02-01.md)，架构选型见 [02-02](tasks/02-02.md)。实际进展见[项目进度](PROGRESS.md)。
+
+## 02-01 工程基线
+
+- 根目录为单个 Flutter 应用，Dart 包名 `purerep`。平台工程位于 [android](../android/) 和 [ios](../ios/)，应用标识及最低系统按 [D13](DECISIONS.md) 配置。仅用于开发调试。
+- [入口](../lib/main.dart)根据系统亮度展示品牌图形和名称。[基础测试](../test/widget_test.dart)检查语义、亮度切换和窄屏大字。运行方法见 [README](../README.md)。本阶段没有导航、训练业务、持久化或应用级主题系统。
+- 运行时仅依赖 Flutter SDK，测试使用 SDK 内置的 `flutter_test`。[flutter_lints 6.0.0](https://pub.dev/packages/flutter_lints/versions/6.0.0) 由 Flutter 团队维护，作为开发期静态检查规则。Flutter 及 flutter_lints 均使用 BSD 三条款许可。版本见 [pubspec.lock](../pubspec.lock)，升级时复跑分析和测试。
+- Gradle 使用官方 9.5.0 二进制包并在 [Wrapper 配置](../android/gradle/wrapper/gradle-wrapper.properties)中锁定[官方 SHA-256](https://gradle.org/release-checksums/)。Android Gradle Plugin 9.3.1 和 Kotlin 插件 2.4.20 沿用 Flutter 模板，均为构建期工具，采用 Apache 2.0 许可。Android SDK 遵循 [Google 工具许可](https://developer.android.com/studio/terms)。不提交 SDK、用户许可文件、签名、缓存和安装包。
+- [品牌资源](../assets/brand/README.md)随应用本地打包。设计预览和图标导出工具不进入应用依赖。
 
 ## 已确认的约束
 
@@ -37,7 +45,6 @@
 
 | 任务 | 要回答的问题 | 决策依据 |
 | --- | --- | --- |
-| [02-01](tasks/02-01.md) | 本机能构建和运行哪些目标平台？ | 记录实际工具版本、设备条件和运行结果，列出 iOS 构建缺口 |
 | [02-02](tasks/02-02.md) | 状态管理、SQLite 访问和路由库如何选，怎样处理写入中断与升级？ | 比较恢复、迁移、可测试性、维护情况和许可 |
 | [02-03](tasks/02-03.md) | 路由、主题和国际化如何配合？ | 验证页面切换与返回、语言切换、单位和日期显示，训练流程接入后复测最小化与恢复 |
 | [05-04](tasks/05-04.md)、[07-01](tasks/07-01.md) | Android 通知栏和 iOS 灵动岛可支持哪些休息计时操作？ | 按设备和系统记录前后台、锁屏、拒绝权限及不支持时的行为，真机验证后再定支持范围 |
