@@ -42,10 +42,15 @@ const Model = (() => {
       A:['pulldown','row','straightPull'], B:['bentRow','narrowPull','oneRow']},
     arms: {name:['肩臂','Shoulders & arms'], muscles:['肩、肱二头肌、肱三头肌','Delts, biceps, triceps'], art:'arms',
       A:['press','curl','rope'], B:['raise','hammer','extension']},
+    upper: {name:['上肢','Upper body'], muscles:['胸、背、肩、手臂','Chest, back, shoulders, arms'], art:'push',
+      A:['bench','row','press'], B:['dbPress','pulldown','raise']},
+    lower: {name:['下肢','Lower body'], muscles:['股四头肌、臀、大腿后侧','Quads, glutes, hamstrings'], art:'legs',
+      A:['squat','deadlift','legCurl'], B:['legPress','hip','splitSquat']},
     full: {name:['全身','Full body'], muscles:['腿、胸、背','Legs, chest, back'], art:'push',
       A:['squat','bench','row'], B:['legPress','dbPress','pulldown']}
   };
   const plans = {
+    upperLower: {name:['上下肢二分化','Upper • Lower'], days:['upper','lower']},
     ppl: {name:['推拉腿三分化','Push • Pull • Legs'], days:['push','pull','legs']},
     fourDay: {name:['四分化训练','Four-day split'], days:['chest','back','legs','arms']},
     fullBody: {name:['全身 A/B','Full body A/B'], days:['full']}
