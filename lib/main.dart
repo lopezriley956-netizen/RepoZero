@@ -1,10 +1,22 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:sqflite/sqflite.dart';
 
-void main() => runApp(const PureRepApp());
+import 'data/workout_database.dart';
+import 'storage_gate.dart';
+
+void main() => runApp(PureRepApp(openStorage: _openStorage));
+
+Future<WorkoutDatabase> _openStorage() async => WorkoutDatabase.open(
+  databaseFactory,
+  '${await getDatabasesPath()}/purerep.db',
+);
 
 class PureRepApp extends StatelessWidget {
-  const PureRepApp({super.key});
+  const PureRepApp({super.key, this.openStorage});
+
+  /// Preview and isolated test entry points never open the user's database.
+  final Future<WorkoutDatabase> Function()? openStorage;
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +24,9 @@ class PureRepApp extends StatelessWidget {
       title: 'PureRep',
       color: const Color(0xFF466B40),
       debugShowCheckedModeBanner: false,
-      builder: (context, child) => const _LaunchScreen(),
+      builder: (context, child) => openStorage == null
+          ? const _LaunchScreen()
+          : StorageGate(open: openStorage!, child: const _LaunchScreen()),
     );
   }
 }

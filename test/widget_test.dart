@@ -1,8 +1,31 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:purerep/data/workout_database.dart';
 import 'package:purerep/main.dart';
 
 void main() {
+  testWidgets('blocked storage offers retry without a destructive reset', (
+    tester,
+  ) async {
+    var calls = 0;
+    await tester.pumpWidget(
+      PureRepApp(
+        openStorage: () async {
+          calls++;
+          throw StorageProblem.newerVersion;
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('已暂停写入'), findsOneWidget);
+    expect(calls, 1);
+    await tester.tap(find.text('重试'));
+    await tester.pumpAndSettle();
+    expect(calls, 2);
+    expect(find.text('重试'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('The launch screen shows the mark and one accessible name', (
     tester,
   ) async {

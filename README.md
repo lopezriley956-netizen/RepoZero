@@ -19,7 +19,7 @@
 | 已定选择与未决事项 | [决策记录](docs/DECISIONS.md) · [待办](docs/BACKLOG.md) |
 | 如何判定任务完成 | [验收规则与记录](docs/QA.md) · [变更记录](CHANGELOG.md) |
 
-当前 Flutter 工程只显示双片 P 和 PureRep 字标，用于核对启动、系统明暗与字号。可查看 Android 7.0 模拟器的[浅色首屏](docs/evidence/02-01/android-light.png)与[深色首屏](docs/evidence/02-01/android-dark.png)。要试用训练、计划和四分化流程，请在本地浏览器打开[核心原型](assets/prototype/index.html)。原型使用合成数据。开源时间与许可证待确认。
+当前 Flutter 工程已接入本地 SQLite。启动时打开数据库并恢复未完成训练，界面仍为双片 P 和 PureRep 字标。打开失败会暂停写入并提供重试。可查看 Android 7.0 模拟器的[浅色首屏](docs/evidence/02-01/android-light.png)与[深色首屏](docs/evidence/02-01/android-dark.png)。训练、计划和四分化流程可通过[浏览器原型](assets/prototype/index.html)体验。原型使用合成数据。开源时间与许可证待确认。
 
 ## 运行 Flutter 工程
 
@@ -48,10 +48,12 @@ flutter --no-version-check --version
 dart --version
 flutter doctor -v
 flutter pub get
-dart format --output=none --set-exit-if-changed lib test
+dart format --output=none --set-exit-if-changed lib test tool
 flutter analyze
 flutter test
 ```
+
+[训练读写测试](test/workout_test.dart)和[迁移测试](test/migration_test.dart)会在独立临时目录生成合成文件库。Windows 使用系统的 `winsqlite3.dll`，其他桌面系统需有可加载的 SQLite 动态库。应用内的数据库由 sqflite 访问。
 
 ### Android 调试启动
 
@@ -64,6 +66,20 @@ flutter run --debug -d <设备ID>
 ```
 
 将最后一行的 `<设备ID>` 替换为设备列表中的 Android 目标。调试包位于 `build/app/outputs/flutter-apk/app-debug.apk`。看到品牌首屏后按 `q` 退出，再从设备桌面的 PureRep 图标打开，核对两次启动结果。工程没有配置发布签名。
+
+### 可选的 Android 强退测试
+
+在专用测试设备上使用[隔离测试入口](tool/storage_probe.dart)，每轮使用新的 8 至 32 位小写字母或数字标记。该入口与正常应用共用包名，只操作本轮的 `probe-标记.db`，不打开 `purerep.db`。以下为仅接入一台 USB 测试机时的 PowerShell 示例。
+
+```powershell
+$tag = [guid]::NewGuid().ToString('N').Substring(0,12)
+flutter build apk --debug --target tool/storage_probe.dart "--dart-define=PUREREP_PROBE=$tag"
+adb -d install -r -t build/app/outputs/flutter-apk/app-debug.apk
+adb -d shell am start -W -n dev.purerep.app/.MainActivity
+adb -d logcat -d "--pid=$(adb -d shell pidof dev.purerep.app)" | Select-String PUREREP_PROBE
+```
+
+等到日志出现 `PUREREP_PROBE_COMMITTED`，再执行 `adb -d shell am force-stop dev.purerep.app`。重新执行上述启动和日志命令，看到 `PUREREP_PROBE_RESTORED_AND_CLEANED` 表示顺序、完成状态、重复保存和结束检查通过，且已清理样例库。最后用 `flutter build apk --debug --target lib/main.dart` 重建正常包，重新执行上面的安装及启动命令。不要将测试入口构建的 APK 用于日常使用。
 
 ### iOS 构建条件
 

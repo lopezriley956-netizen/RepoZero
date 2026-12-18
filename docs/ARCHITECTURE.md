@@ -17,7 +17,25 @@
 - 中英文起步，支持社区翻译、kg/lb、可选周起始日和系统日期格式。内部文档用中文，代码以英文命名，关键逻辑写清原因。
 - 核心逻辑配自动化测试和代码检查。采用第三方依赖前核对维护情况和许可。历史兼容性要求见 [数据与迁移](DATABASE.md)。
 
-## 建议的模块职责
+## 02-02 选型与边界
+
+2026-12-18 产品负责人确认 [D15、D16](DECISIONS.md)。当前规模下，写入与恢复规则集中在仓储，控制器发布已确认的快照。依赖版本以 [pubspec.lock](../pubspec.lock) 为准。
+
+| 比较项 | 恢复与一致性 | 测试与维护 | 决定 |
+| --- | --- | --- | --- |
+| [ValueNotifier](https://api.flutter.dev/flutter/foundation/ValueNotifier-class.html) 与 [Riverpod 3.5.0](https://pub.dev/packages/flutter_riverpod) | 两者都需从持久层恢复。前者用不可变快照替换旧值，后者可组织多个异步数据源 | 前者随 Flutter SDK 维护，BSD 三条款。后者由 Riverpod 社区维护，[MIT](https://pub.dev/packages/flutter_riverpod/license)，支持替换提供者测试 | 当前只有一个活动训练，选择 ValueNotifier，直接注入仓储 |
+| [sqflite 2.4.7](https://pub.dev/packages/sqflite) 与 [Drift 2.36.0](https://pub.dev/packages/drift) | 均可用 SQLite 事务和迁移。sqflite 明写 SQL，Drift 可生成类型化查询和迁移辅助代码 | sqflite 由 tekartik 维护，[BSD 两条款](https://pub.dev/packages/sqflite/license)。Drift 由 simonbinder.eu 维护，[MIT](https://pub.dev/packages/drift/license)。两者均有近期版本。前者要自行覆盖 SQL 约束，后者的类型化方案需维护生成流程 | 选择 sqflite，生产 Android 与 iOS 共用接口，单独维护真实文件库测试 |
+| [sqflite_common_ffi 2.4.8](https://pub.dev/packages/sqflite_common_ffi) 与仅模拟仓储 | 文件库能验证主外键、关闭重开、回滚和只读保护，模拟仓储适合测试反馈顺序 | tekartik 维护，[BSD 两条款](https://pub.dev/packages/sqflite_common_ffi/license)。开发依赖经 [sqlite3 3.9.3](https://pub.dev/packages/sqlite3)（MIT）加载系统 SQLite | 选择前者用于 Windows 测试，配置 `winsqlite3`。移动端使用原生插件，仍须在设备验证 |
+| Flutter Navigator 与 [go_router 18.2.1](https://pub.dev/packages/go_router) | 两者都要在页面之外保存活动训练，返回页面时从同一控制器读数 | Navigator 随 SDK 维护。go_router 由 Flutter 团队维护，[BSD 三条款](https://pub.dev/packages/go_router/license)，适合声明式路径、重定向和深链 | 02-02 不引入路由依赖。[02-03](tasks/02-03.md) 用返回栈与跨页面继续训练场景决定 |
+
+### 启动及数据流
+
+1. [入口](../lib/main.dart)调用移动端工厂打开应用私有目录的 `purerep.db`。[StorageGate](../lib/storage_gate.dart) 在启动期间显示品牌，完成恢复后通过 `WorkoutScope` 提供控制器。打开失败则暂停写入，提供重试，界面不展示底层路径或 SQL。
+2. [WorkoutController](../lib/training/workout_controller.dart) 负责串行提交与恢复。提交中再次提交返回 `busy`。成功后重读最新活动训练，ID 或版本改变才通知界面。读取失败保留已有快照，允许原命令重试。控制器销毁后不再触发通知。
+3. [WorkoutRepository](../lib/training/workout_repository.dart) 定义输入、回执及冲突。[SQLite 实现](../lib/data/sqlite_workout_repository.dart) 处理持久化和重试。[数据库入口](../lib/data/workout_database.dart) 拥有结构校验与版本升级。界面无须自行拼装 SQL、进行升级或判断数据库异常。
+4. Android 显式关闭应用自动备份。迁移至其他设备、iOS 系统备份行为及显式导入导出在对应任务复核。此阶段没有实现业务页面、自动云同步或用户文件导入。
+
+## 后续模块职责
 
 按用户操作划分责任，具体目录、接口和库留给架构阶段。先用 [核心原型](tasks/01-03.md) 核对交互。
 
@@ -45,7 +63,6 @@
 
 | 任务 | 要回答的问题 | 决策依据 |
 | --- | --- | --- |
-| [02-02](tasks/02-02.md) | 状态管理、SQLite 访问和路由库如何选，怎样处理写入中断与升级？ | 比较恢复、迁移、可测试性、维护情况和许可 |
 | [02-03](tasks/02-03.md) | 路由、主题和国际化如何配合？ | 验证页面切换与返回、语言切换、单位和日期显示，训练流程接入后复测最小化与恢复 |
 | [05-04](tasks/05-04.md)、[07-01](tasks/07-01.md) | Android 通知栏和 iOS 灵动岛可支持哪些休息计时操作？ | 按设备和系统记录前后台、锁屏、拒绝权限及不支持时的行为，真机验证后再定支持范围 |
 
