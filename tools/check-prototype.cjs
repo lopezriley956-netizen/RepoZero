@@ -204,6 +204,20 @@ async function check(browser) {
   assert.equal(await q('.next-day').getAttribute('data-day'),'push');
   assert.equal(await q('.next-day').getAttribute('data-version'),'B');
   await press('switch-plan');
+  await press('use-plan','[data-plan="upperLower"]');
+  assert.deepEqual(await q('.day').evaluateAll(items=>items.map(item=>item.dataset.day)),['upper','lower']);
+  await start('upper');
+  await mark(0);
+  await finish();
+  await press('home');
+  assert.equal(await q('.next-day').getAttribute('data-day'),'lower');
+  assert.equal(await q('[data-day="upper"]').getAttribute('data-version'),'B');
+  await press('switch-plan');
+  await press('use-plan','[data-plan="ppl"]');
+  assert.equal(await q('.next-day').getAttribute('data-day'),'push');
+  console.log('PASS upper-lower plan switching and rotation');
+
+  await press('switch-plan');
   await press('use-plan','[data-plan="fullBody"]');
   assert.equal(await q('.day').count(),1);
   await tab('plans');
