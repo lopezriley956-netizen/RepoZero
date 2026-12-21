@@ -1,5 +1,7 @@
 # PureRep
 
+**Windows 换机请先读[交接手册和三段提示词](WINDOWS_HANDOFF.md)**。请指定 codex/windows-handoff 分支，默认分支仍是早期品牌稿。
+
 一款为力量训练设计的离线记录应用。先让作者能在 Android 真机上完成一次日常训练、恢复中断的记录并回看历史，长期维护 Android 与 iOS。
 
 **训练 · 计划 · 我的** 是三个主入口。目标是免费、无广告、无需账号，不限制计划数或历史查询。技术方向为 Flutter、Dart 和 SQLite。
@@ -27,7 +29,7 @@
 2. 在「我的」切换[中英文、主题和重量单位](docs/evidence/02-03/display-en.png)，向下滚动可[切换日期格式](docs/evidence/02-03/preview-en.png)。点击继续训练，[原有勾选仍然保留](docs/evidence/02-03/resumed-en.png)。
 3. 向下滚动并点「结束示例」回到来源页。本期动作用于演示，勾选不写入训练历史。重启后清除示例和临时偏好。本机原有训练记录保留。
 
-计划页展示二、三、四分化样例。试用切换计划、A/B 轮换和进度选择可打开[浏览器原型](assets/prototype/index.html)。另有[上下肢二分化的验证分支](https://github.com/lopezriley956-netizen/RepoZero/tree/codex/prototype-split-validation)。正式计划管理按 [03-05](docs/tasks/03-05.md) 验收。开源时间与许可证待确认。
+计划页展示二、三、四分化样例。试用切换计划、A/B 轮换和进度选择可打开[浏览器原型](assets/prototype/index.html)。本分支已合入[上下肢二分化的验证分支](https://github.com/lopezriley956-netizen/RepoZero/tree/codex/prototype-split-validation)。正式计划管理按 [03-05](docs/tasks/03-05.md) 验收。开源时间与许可证待确认。
 
 ## 运行 Flutter 工程
 
@@ -50,6 +52,10 @@
 如果下载 Flutter 引擎时连接反复超时，可按 [Flutter 镜像指南](https://docs.flutter.dev/community/china)确认信任的下载源。本次在 PowerShell 里临时设置了 `$env:FLUTTER_STORAGE_BASE_URL = 'https://storage.flutter-io.cn'`。仅网络受限时按需使用，关闭该会话后失效。
 
 ### 基础检查
+
+Windows 新机可用 PowerShell 7 一次运行下列基础检查。依赖缓存完整时可追加 -Offline。
+
+    pwsh -NoProfile -File .\tools\verify-windows.ps1
 
 ```sh
 flutter --no-version-check --version
