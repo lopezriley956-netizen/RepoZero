@@ -14,31 +14,11 @@ import 'package:purerep/ui/preferences.dart';
 import 'package:purerep/ui/sample_training.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-Finder k(String id) => find.byKey(Key(id));
-Future<void> touch(WidgetTester t, String id, [int n = 1]) async {
-  final target = k(id);
-  if (target.evaluate().isEmpty) {
-    await t.scrollUntilVisible(
-      target,
-      100,
-      scrollable: find.byType(Scrollable).first,
-    );
-  }
-  await Scrollable.ensureVisible(t.element(target), alignment: 0.5);
-  await t.pumpAndSettle();
-  final point = t.getCenter(target);
-  expect(target.hitTestable(), findsOneWidget, reason: id);
-  for (int i = 0; i < n; i++) {
-    await t.tapAt(point);
-  }
-  await t.pumpAndSettle();
-  expect(t.takeException(), isNull, reason: id);
-}
+import 'controls.dart';
 
-Future<void> back(WidgetTester t) async {
-  await t.binding.handlePopRoute();
-  await t.pumpAndSettle();
-  expect(t.takeException(), isNull);
+Future<void> chooseUpperLower(WidgetTester t) async {
+  await touch(t, 'plan-picker');
+  await touch(t, 'plan-upperLower');
 }
 
 Future<WorkoutDatabase> setupDb() async {
@@ -137,6 +117,7 @@ void main() {
         WeightUnit.kg,
       ]);
       expect(workout.sets.map((s) => s.completed), [true, false]);
+      await chooseUpperLower(t);
       await touch(t, 'day-lower', 3);
       expect(
         WorkoutScope.maybeOf(t.element(k('minimize-training'))),
@@ -160,6 +141,7 @@ void main() {
       expect(find.text('30 lb × 10 reps'), findsOneWidget);
       expect(find.text('Lower A'), findsOneWidget);
       await touch(t, 'finish-sample-training');
+      await touch(t, 'keep-progress');
       expect(k('resume-sample'), findsNothing);
       await touch(t, 'nav-train');
       expect(
@@ -193,6 +175,7 @@ void main() {
       await t.pumpWidget(const PureRepApp(previewApp: true));
       await t.pumpAndSettle();
       expect(find.byType(NavigationDestination), findsNWidgets(3));
+      await chooseUpperLower(t);
       await touch(t, 'day-lower', 4);
       await touch(t, 'exercise-0');
       await touch(t, 'exercise-2');
@@ -235,9 +218,11 @@ void main() {
       await touch(t, 'exercise-2');
       expect(shell.active.value!.checked, {0});
       await touch(t, 'finish-sample-training');
+      await touch(t, 'keep-progress');
       expect(shell.active.value, isNull);
       await touch(t, 'day-upper');
       expect(find.text('已完成 0 / 3 个动作'), findsOneWidget);
+      await touch(t, 'exercise-0');
       await touch(t, 'finish-sample-training');
     },
   );
@@ -247,6 +232,7 @@ void main() {
     ) async {
       await t.pumpWidget(const PureRepApp(previewApp: true));
       await t.pumpAndSettle();
+      await chooseUpperLower(t);
       await touch(t, 'day-upper');
       await touch(t, 'exercise-0');
       await touch(t, id, 2);
@@ -302,6 +288,7 @@ void main() {
       expect(find.byType(NavigationBar), findsOneWidget);
       expect(k('resume-sample'), findsNothing);
       expect(find.textContaining('仅供体验'), findsOneWidget);
+      await chooseUpperLower(t);
       await touch(t, 'day-upper');
       await touch(t, 'exercise-0');
       await touch(t, 'finish-sample-training');
@@ -333,6 +320,7 @@ void main() {
       addTearDown(t.platformDispatcher.clearPlatformBrightnessTestValue);
       await t.pumpWidget(const PureRepApp(previewApp: true));
       await t.pumpAndSettle();
+      await chooseUpperLower(t);
       await touch(t, 'day-upper');
       await touch(t, 'exercise-2');
       expect(find.text('坐姿哑铃肩上推举（中立握）'), findsOneWidget);
@@ -389,6 +377,7 @@ void main() {
         Brightness.dark,
       );
       await touch(t, 'resume-sample');
+      await touch(t, 'exercise-0');
       await touch(t, 'finish-sample-training');
       expect(k('resume-sample'), findsNothing);
       expect(t.takeException(), isNull);

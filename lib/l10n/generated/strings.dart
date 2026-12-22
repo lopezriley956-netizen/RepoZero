@@ -193,13 +193,13 @@ abstract class Strings {
   /// No description provided for @upper.
   ///
   /// In en, this message translates to:
-  /// **'Upper A'**
+  /// **'Upper'**
   String get upper;
 
   /// No description provided for @lower.
   ///
   /// In en, this message translates to:
-  /// **'Lower A'**
+  /// **'Lower'**
   String get lower;
 
   /// No description provided for @upperFocus.
@@ -369,6 +369,228 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'{count} reps'**
   String reps(int count);
+
+  /// No description provided for @push.
+  ///
+  /// In en, this message translates to:
+  /// **'Push'**
+  String get push;
+
+  /// No description provided for @pull.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull'**
+  String get pull;
+
+  /// No description provided for @legs.
+  ///
+  /// In en, this message translates to:
+  /// **'Legs'**
+  String get legs;
+
+  /// No description provided for @chest.
+  ///
+  /// In en, this message translates to:
+  /// **'Chest'**
+  String get chest;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @arms.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoulders & arms'**
+  String get arms;
+
+  /// No description provided for @pushFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Chest, shoulders & triceps'**
+  String get pushFocus;
+
+  /// No description provided for @pullFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Back & biceps'**
+  String get pullFocus;
+
+  /// No description provided for @chestFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Pectorals'**
+  String get chestFocus;
+
+  /// No description provided for @backFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Lats & traps'**
+  String get backFocus;
+
+  /// No description provided for @armsFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Deltoids, biceps & triceps'**
+  String get armsFocus;
+
+  /// No description provided for @armsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with shoulders, then alternate curls and extensions'**
+  String get armsNote;
+
+  /// No description provided for @freeTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Free workout'**
+  String get freeTraining;
+
+  /// No description provided for @noPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'No plan'**
+  String get noPlan;
+
+  /// No description provided for @latPulldown.
+  ///
+  /// In en, this message translates to:
+  /// **'Lat pulldown'**
+  String get latPulldown;
+
+  /// No description provided for @tricepsExtension.
+  ///
+  /// In en, this message translates to:
+  /// **'Cable triceps extension'**
+  String get tricepsExtension;
+
+  /// No description provided for @bicepsCurl.
+  ///
+  /// In en, this message translates to:
+  /// **'Dumbbell curl'**
+  String get bicepsCurl;
+
+  /// No description provided for @lateralRaise.
+  ///
+  /// In en, this message translates to:
+  /// **'Dumbbell lateral raise'**
+  String get lateralRaise;
+
+  /// No description provided for @inclineBench.
+  ///
+  /// In en, this message translates to:
+  /// **'Incline bench press'**
+  String get inclineBench;
+
+  /// No description provided for @chestFly.
+  ///
+  /// In en, this message translates to:
+  /// **'Cable fly'**
+  String get chestFly;
+
+  /// No description provided for @choosePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch plan'**
+  String get choosePlan;
+
+  /// No description provided for @chooseVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a version'**
+  String get chooseVersion;
+
+  /// No description provided for @repeatLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat last workout'**
+  String get repeatLast;
+
+  /// No description provided for @noPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed workout yet'**
+  String get noPrevious;
+
+  /// No description provided for @noPlanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + to start a free workout or choose a plan here.'**
+  String get noPlanHint;
+
+  /// No description provided for @addTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Start workout'**
+  String get addTraining;
+
+  /// No description provided for @planned.
+  ///
+  /// In en, this message translates to:
+  /// **'As planned'**
+  String get planned;
+
+  /// No description provided for @manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual selection'**
+  String get manual;
+
+  /// No description provided for @cancelTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel workout'**
+  String get cancelTraining;
+
+  /// No description provided for @cancelQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this workout?'**
+  String get cancelQuestion;
+
+  /// No description provided for @discardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your checks will be lost. Plan progress will stay the same.'**
+  String get discardHint;
+
+  /// No description provided for @confirmCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard workout'**
+  String get confirmCancel;
+
+  /// No description provided for @continueEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to workout'**
+  String get continueEditing;
+
+  /// No description provided for @progressQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What comes next?'**
+  String get progressQuestion;
+
+  /// No description provided for @keepProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep original order'**
+  String get keepProgress;
+
+  /// No description provided for @adjustProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue from today'**
+  String get adjustProgress;
+
+  /// No description provided for @zeroHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check off at least one exercise to finish, or cancel the workout.'**
+  String get zeroHint;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

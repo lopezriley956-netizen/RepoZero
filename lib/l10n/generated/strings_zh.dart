@@ -58,10 +58,10 @@ class StringsZh extends Strings {
   String get planHint => '按训练日依次轮换，跨周也可以接着练。';
 
   @override
-  String get upper => '上肢 A';
+  String get upper => '上肢';
 
   @override
-  String get lower => '下肢 A';
+  String get lower => '下肢';
 
   @override
   String get upperFocus => '胸、背、肩、手臂';
@@ -150,4 +150,115 @@ class StringsZh extends Strings {
   String reps(int count) {
     return '$count 次';
   }
+
+  @override
+  String get push => '推';
+
+  @override
+  String get pull => '拉';
+
+  @override
+  String get legs => '腿';
+
+  @override
+  String get chest => '胸';
+
+  @override
+  String get back => '背';
+
+  @override
+  String get arms => '肩臂';
+
+  @override
+  String get pushFocus => '胸、肩、肱三头肌';
+
+  @override
+  String get pullFocus => '背、肱二头肌';
+
+  @override
+  String get chestFocus => '胸大肌、胸小肌';
+
+  @override
+  String get backFocus => '背阔肌、斜方肌';
+
+  @override
+  String get armsFocus => '三角肌、肱二头肌、肱三头肌';
+
+  @override
+  String get armsNote => '今天先练肩，再交替完成弯举和臂屈伸';
+
+  @override
+  String get freeTraining => '自由训练';
+
+  @override
+  String get noPlan => '无计划';
+
+  @override
+  String get latPulldown => '高位下拉';
+
+  @override
+  String get tricepsExtension => '绳索臂屈伸';
+
+  @override
+  String get bicepsCurl => '哑铃弯举';
+
+  @override
+  String get lateralRaise => '哑铃侧平举';
+
+  @override
+  String get inclineBench => '上斜杠铃卧推';
+
+  @override
+  String get chestFly => '绳索夹胸';
+
+  @override
+  String get choosePlan => '切换计划';
+
+  @override
+  String get chooseVersion => '选择本次版本';
+
+  @override
+  String get repeatLast => '重复上次训练';
+
+  @override
+  String get noPrevious => '还没有完成过训练';
+
+  @override
+  String get noPlanHint => '从右上角加号开始自由训练，或在这里选择计划。';
+
+  @override
+  String get addTraining => '开始训练';
+
+  @override
+  String get planned => '按计划';
+
+  @override
+  String get manual => '手动选择';
+
+  @override
+  String get cancelTraining => '取消训练';
+
+  @override
+  String get cancelQuestion => '取消本次训练？';
+
+  @override
+  String get discardHint => '本次勾选将丢失，计划进度不变。';
+
+  @override
+  String get confirmCancel => '确认取消';
+
+  @override
+  String get continueEditing => '返回编辑';
+
+  @override
+  String get progressQuestion => '如何安排下一次训练？';
+
+  @override
+  String get keepProgress => '保留原进度';
+
+  @override
+  String get adjustProgress => '按本次调整';
+
+  @override
+  String get zeroHint => '勾选至少一个动作后可结束，也可以取消训练。';
 }

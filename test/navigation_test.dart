@@ -41,6 +41,11 @@ Future<void> preview(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+Future<void> upperLower(WidgetTester tester) async {
+  await tap(tester, 'plan-picker');
+  await tap(tester, 'plan-upperLower');
+}
+
 void main() {
   testWidgets(
     'opening blocks routes and a late failure only offers safe retry',
@@ -77,6 +82,7 @@ void main() {
     'three destinations, first system back, resume from each tab and finish',
     (tester) async {
       await preview(tester);
+      await upperLower(tester);
       final nav = tester.widget<NavigationBar>(find.byType(NavigationBar));
       expect(
         nav.destinations.cast<NavigationDestination>().map((d) => d.label),
@@ -115,7 +121,10 @@ void main() {
       await tap(tester, 'day-lower');
       expect(find.text('下肢 A'), findsOneWidget);
       expect(find.text('已完成 0 / 3 个动作'), findsOneWidget);
-      await tap(tester, 'finish-sample-training');
+      expect(
+        tester.widget<FilledButton>(key('finish-sample-training')).onPressed,
+        isNull,
+      );
     },
   );
 
@@ -126,6 +135,7 @@ void main() {
       platform.platformBrightnessTestValue = Brightness.light;
       addTearDown(platform.clearPlatformBrightnessTestValue);
       await preview(tester);
+      await upperLower(tester);
       Color page() =>
           Theme.of(tester.element(find.byType(NavigationBar)))
               .scaffoldBackgroundColor;
@@ -166,6 +176,7 @@ void main() {
       expect(sampleDate, '2026-12-18');
       await tester.pumpWidget(const SizedBox());
       await preview(tester);
+      await upperLower(tester);
       expect(find.text('我的'), findsOneWidget);
       expect(key('resume-sample'), findsNothing);
       await tap(tester, 'nav-me');
@@ -242,6 +253,7 @@ void main() {
       final original = scope.notifier!.value!;
       expect(original.completedCount, 2);
       expect(original.day, '2026-12-17');
+      await upperLower(tester);
       await tap(tester, 'day-lower');
       expect(
         WorkoutScope.maybeOf(tester.element(key('minimize-training'))),
@@ -256,6 +268,7 @@ void main() {
       await tap(tester, 'resume-sample');
       expect(find.text('137.789 lb × 8 reps'), findsOneWidget);
       await tap(tester, 'finish-sample-training');
+      await tap(tester, 'keep-progress');
       await tap(tester, 'nav-train');
       expect(
         find.textContaining('Your unfinished workout is safe'),
@@ -283,6 +296,7 @@ void main() {
       platform.textScaleFactorTestValue = 1.35;
       addTearDown(platform.clearTextScaleFactorTestValue);
       await preview(tester);
+      await upperLower(tester);
       await tap(tester, 'day-upper');
       await tap(tester, 'exercise-0');
       await back(tester);
@@ -310,6 +324,7 @@ void main() {
         addTearDown(tester.view.reset);
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
         await preview(tester);
+        await upperLower(tester);
         await tap(tester, 'day-upper');
         await tester.scrollUntilVisible(
           find.text('坐姿哑铃肩上推举（中立握）'),

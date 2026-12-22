@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/generated/strings.dart';
-import '../storage_gate.dart';
 import 'appearance.dart';
 import 'display_page.dart';
 import 'preferences.dart';
 import 'sample_training.dart';
+import 'training_home.dart';
 
 class AppShell extends StatefulWidget {
   const AppShell({
@@ -26,21 +26,37 @@ class _AppShellState extends State<AppShell> {
   int tab = 0;
   bool opening = false;
 
-  Future<void> openSample(SampleDay day) async {
+  late final plans = SamplePlans(widget.active);
+
+  Future<void> openSample() async {
     // 首次进入就保留上下文。系统返回和下拉按钮都只关闭路由。
-    if (opening) return;
+    if (opening || widget.active.value == null) return;
     opening = true;
     try {
       final active = widget.active;
-      active.value ??= SampleSession(day);
-      final finished = await Navigator.of(context).push<bool>(
+      final outcome = await Navigator.of(context).push<SampleOutcome>(
         MaterialPageRoute(
           settings: const RouteSettings(name: '/sample'),
-          builder: (_) =>
-              SampleTrainingPage(active: active, prefs: widget.preferences),
+          builder: (_) => SampleTrainingPage(
+            active: active,
+            plans: plans,
+            prefs: widget.preferences,
+          ),
         ),
       );
-      if (mounted && finished == true) active.value = null;
+      if (!mounted) return;
+      switch (outcome) {
+        case SampleOutcome.cancel:
+          plans.cancel();
+        case SampleOutcome.keep:
+          plans.finish(adjust: false);
+        case SampleOutcome.adjust:
+          plans.finish(adjust: true);
+        case SampleOutcome.finish:
+          plans.finish();
+        case null:
+          break;
+      }
     } finally {
       opening = false;
     }
@@ -68,7 +84,11 @@ class _AppShellState extends State<AppShell> {
                     index: tab,
                     children: [
                       for (final (i, page) in <Widget>[
-                        _TrainingHome(session: session, open: openSample),
+                        TrainingHome(
+                          plans: plans,
+                          session: session,
+                          open: openSample,
+                        ),
                         const _PlanSamples(),
                         DisplayPage(
                           prefs: widget.preferences,
@@ -104,6 +124,22 @@ class _AppShellState extends State<AppShell> {
                                         height: 36,
                                         excludeFromSemantics: true,
                                       ),
+                                      if (i == 0)
+                                        IconButton(
+                                          key: const Key('add-training'),
+                                          tooltip: s.addTraining,
+                                          icon: const Icon(
+                                            Icons.add_rounded,
+                                            size: 30,
+                                          ),
+                                          onPressed: session != null
+                                              ? null
+                                              : () => showTrainingMenu(
+                                                  context,
+                                                  plans,
+                                                  openSample,
+                                                ),
+                                        ),
                                     ],
                                   ),
                                   const SizedBox(height: 24),
@@ -117,10 +153,7 @@ class _AppShellState extends State<AppShell> {
                   ),
                 ),
                 if (session != null)
-                  _ResumeBar(
-                    session: session,
-                    onTap: () => openSample(session.day),
-                  ),
+                  _ResumeBar(session: session, onTap: openSample),
               ],
             ),
           ),
@@ -150,141 +183,6 @@ class _AppShellState extends State<AppShell> {
                 icon: const Icon(Icons.person_outline_rounded),
                 selectedIcon: const Icon(Icons.person_rounded),
                 label: s.me,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _TrainingHome extends StatelessWidget {
-  const _TrainingHome({required this.session, required this.open});
-  final SampleSession? session;
-  final ValueChanged<SampleDay> open;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = Strings.of(context);
-    final theme = Theme.of(context);
-    final restored = WorkoutScope.maybeOf(context)?.value;
-    final current = session?.day;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(s.upperLower, style: theme.textTheme.titleMedium),
-        const SizedBox(height: 14),
-        for (final day in SampleDay.values)
-          if (current == null || current == day)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 14),
-              child: _DayPanel(
-                key: ValueKey('day-${day.name}'),
-                day: day,
-                status: current == day
-                    ? s.inProgress
-                    : day == SampleDay.upper
-                    ? s.next
-                    : null,
-                tap: () => open(day),
-              ),
-            ),
-        const SizedBox(height: 4),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Icon(
-                Icons.info_outline_rounded,
-                size: 18,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                restored == null ? s.demoInfo : s.protected,
-                style: theme.textTheme.bodySmall,
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-class _DayPanel extends StatelessWidget {
-  const _DayPanel({
-    super.key,
-    required this.day,
-    required this.status,
-    required this.tap,
-  });
-  final SampleDay day;
-  final String? status;
-  final VoidCallback tap;
-  @override
-  Widget build(BuildContext context) {
-    final s = Strings.of(context);
-    final theme = Theme.of(context);
-    final large = MediaQuery.textScalerOf(context).scale(16) > 22;
-    return Semantics(
-      button: true,
-      child: Panel(
-        selected: status != null,
-        onTap: tap,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 148),
-          padding: const EdgeInsets.fromLTRB(20, 20, 12, 20),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(day.label(s), style: theme.textTheme.titleLarge),
-                    const SizedBox(height: 6),
-                    Text(day.focus(s), style: theme.textTheme.bodySmall),
-                    if (status != null) ...[
-                      const SizedBox(height: 12),
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.play_arrow_rounded,
-                            color: theme.colorScheme.primary,
-                            size: 18,
-                          ),
-                          const SizedBox(width: 4),
-                          Expanded(
-                            child: Text(
-                              status!,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.primary,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              if (!large) ...[
-                const SizedBox(width: 6),
-                Equipment(
-                  day.art,
-                  width: MediaQuery.sizeOf(context).width < 360 ? 76 : 110,
-                ),
-              ],
-              const SizedBox(width: 4),
-              Icon(
-                Icons.chevron_right_rounded,
-                color: theme.colorScheme.onSurfaceVariant,
               ),
             ],
           ),
@@ -365,10 +263,9 @@ class _ResumeBar extends StatelessWidget {
         MediaQuery.sizeOf(context).height < 435 ||
         MediaQuery.textScalerOf(context).scale(16) > 22;
     final count = session.checked.length;
-    final length = session.day.movements(s).length;
+    final length = session.movements(s).length;
     return Semantics(
-      label:
-          '${s.resume}, ${session.day.label(s)}, ${s.progress(count, length)}',
+      label: '${s.resume}, ${session.label(s)}, ${s.progress(count, length)}',
       button: true,
       excludeSemantics: true,
       onTap: onTap,
@@ -402,7 +299,7 @@ class _ResumeBar extends StatelessWidget {
                       ),
                       if (!compact)
                         Text(
-                          '${session.day.label(s)}  ·  $count/$length',
+                          '${session.label(s)}  ·  $count/$length',
                           style: theme.textTheme.bodySmall,
                         ),
                     ],

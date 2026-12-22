@@ -59,10 +59,10 @@ class StringsEn extends Strings {
   String get planHint => 'Keep the same rotation even when a new week begins.';
 
   @override
-  String get upper => 'Upper A';
+  String get upper => 'Upper';
 
   @override
-  String get lower => 'Lower A';
+  String get lower => 'Lower';
 
   @override
   String get upperFocus => 'Chest, back, shoulders & arms';
@@ -153,4 +153,119 @@ class StringsEn extends Strings {
   String reps(int count) {
     return '$count reps';
   }
+
+  @override
+  String get push => 'Push';
+
+  @override
+  String get pull => 'Pull';
+
+  @override
+  String get legs => 'Legs';
+
+  @override
+  String get chest => 'Chest';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get arms => 'Shoulders & arms';
+
+  @override
+  String get pushFocus => 'Chest, shoulders & triceps';
+
+  @override
+  String get pullFocus => 'Back & biceps';
+
+  @override
+  String get chestFocus => 'Pectorals';
+
+  @override
+  String get backFocus => 'Lats & traps';
+
+  @override
+  String get armsFocus => 'Deltoids, biceps & triceps';
+
+  @override
+  String get armsNote =>
+      'Start with shoulders, then alternate curls and extensions';
+
+  @override
+  String get freeTraining => 'Free workout';
+
+  @override
+  String get noPlan => 'No plan';
+
+  @override
+  String get latPulldown => 'Lat pulldown';
+
+  @override
+  String get tricepsExtension => 'Cable triceps extension';
+
+  @override
+  String get bicepsCurl => 'Dumbbell curl';
+
+  @override
+  String get lateralRaise => 'Dumbbell lateral raise';
+
+  @override
+  String get inclineBench => 'Incline bench press';
+
+  @override
+  String get chestFly => 'Cable fly';
+
+  @override
+  String get choosePlan => 'Switch plan';
+
+  @override
+  String get chooseVersion => 'Choose a version';
+
+  @override
+  String get repeatLast => 'Repeat last workout';
+
+  @override
+  String get noPrevious => 'No completed workout yet';
+
+  @override
+  String get noPlanHint =>
+      'Tap + to start a free workout or choose a plan here.';
+
+  @override
+  String get addTraining => 'Start workout';
+
+  @override
+  String get planned => 'As planned';
+
+  @override
+  String get manual => 'Manual selection';
+
+  @override
+  String get cancelTraining => 'Cancel workout';
+
+  @override
+  String get cancelQuestion => 'Cancel this workout?';
+
+  @override
+  String get discardHint =>
+      'Your checks will be lost. Plan progress will stay the same.';
+
+  @override
+  String get confirmCancel => 'Discard workout';
+
+  @override
+  String get continueEditing => 'Back to workout';
+
+  @override
+  String get progressQuestion => 'What comes next?';
+
+  @override
+  String get keepProgress => 'Keep original order';
+
+  @override
+  String get adjustProgress => 'Continue from today';
+
+  @override
+  String get zeroHint =>
+      'Check off at least one exercise to finish, or cancel the workout.';
 }

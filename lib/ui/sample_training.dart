@@ -1,57 +1,104 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/generated/strings.dart';
-import '../training/workout.dart';
 import 'appearance.dart';
 import 'preferences.dart';
 
-// 仅供演示，永远不把这些组传给训练仓储。
-enum SampleDay {
-  upper,
-  lower;
+import 'sample_plan.dart';
 
-  String label(Strings s) => this == upper ? s.upper : s.lower;
-  String focus(Strings s) => this == upper ? s.upperFocus : s.lowerFocus;
-  String get art => this == upper ? 'push' : 'legs';
-  List<String> movements(Strings s) =>
-      this == upper ? [s.bench, s.row, s.press] : [s.squat, s.hinge, s.curl];
-}
+export 'sample_plan.dart';
 
-final sampleDate = trainingDay(DateTime.utc(2026, 12, 17, 16, 15), 480);
-final sampleWeights = {
-  SampleDay.upper: [
-    Weight(60000, WeightUnit.kg),
-    Weight(35000, WeightUnit.kg),
-    Weight(25000, WeightUnit.lb),
-  ],
-  SampleDay.lower: [
-    Weight(62500, WeightUnit.kg),
-    Weight(45000, WeightUnit.kg),
-    Weight(30000, WeightUnit.lb),
-  ],
-};
-
-@immutable
-class SampleSession {
-  const SampleSession(this.day, [this.checked = const {}]);
-  final SampleDay day;
-  final Set<int> checked;
-
-  SampleSession toggle(int index) {
-    final copy = {...checked};
-    if (!copy.add(index)) copy.remove(index);
-    return SampleSession(day, Set.unmodifiable(copy));
-  }
-}
+enum SampleOutcome { finish, keep, adjust, cancel }
 
 class SampleTrainingPage extends StatelessWidget {
   const SampleTrainingPage({
     super.key,
     required this.active,
+    required this.plans,
     required this.prefs,
   });
   final ValueNotifier<SampleSession?> active;
   final Preferences prefs;
+  final SamplePlans plans;
+
+  Future<void> _confirm(BuildContext context, {required bool cancel}) async {
+    final s = Strings.of(context);
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    final session = active.value;
+    if (session == null || (!cancel && session.checked.isEmpty)) return;
+    if (!cancel && !session.needsDecision) {
+      Navigator.pop(context, SampleOutcome.finish);
+      return;
+    }
+    final outcome = await showDialog<SampleOutcome>(
+      context: context,
+      builder: (dialog) {
+        void close([SampleOutcome? result]) {
+          if (ModalRoute.of(dialog)?.isCurrent == true) {
+            Navigator.pop(dialog, result);
+          }
+        }
+
+        Widget option(
+          String id,
+          String label,
+          SampleOutcome result, [
+          SampleDay? next,
+        ]) => TextButton(
+          key: Key(id),
+          style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+          onPressed: () => close(result),
+          child: Text(
+            next == null
+                ? label
+                : '$label\n${next.label(s, plans.versionFor(next))}',
+            textAlign: TextAlign.center,
+          ),
+        );
+        return AlertDialog(
+          scrollable: true,
+          title: Text(cancel ? s.cancelQuestion : s.progressQuestion),
+          content: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (cancel) ...[
+                Text(s.discardHint),
+                option('confirm-cancel', s.confirmCancel, SampleOutcome.cancel),
+              ] else ...[
+                Text(
+                  s.progress(
+                    session.checked.length,
+                    session.movements(s).length,
+                  ),
+                ),
+                option(
+                  'keep-progress',
+                  s.keepProgress,
+                  SampleOutcome.keep,
+                  plans.nextDay,
+                ),
+                option(
+                  'adjust-progress',
+                  s.adjustProgress,
+                  SampleOutcome.adjust,
+                  plans.nextAfter(session.day),
+                ),
+              ],
+              TextButton(
+                onPressed: () => close(),
+                child: Text(s.continueEditing),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+    if (context.mounted &&
+        outcome != null &&
+        ModalRoute.of(context)!.isCurrent) {
+      Navigator.pop(context, outcome);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -63,8 +110,8 @@ class SampleTrainingPage extends StatelessWidget {
           valueListenable: active,
           builder: (context, session, _) {
             if (session == null) return const SizedBox.shrink();
-            final names = session.day.movements(s);
-            final weights = sampleWeights[session.day]!;
+            final names = session.movements(s);
+            final weights = session.weights;
             return Column(
               children: [
                 Padding(
@@ -78,7 +125,11 @@ class SampleTrainingPage extends StatelessWidget {
                           Icons.keyboard_arrow_down_rounded,
                           size: 32,
                         ),
-                        onPressed: () => Navigator.pop(context),
+                        onPressed: () {
+                          if (ModalRoute.of(context)?.isCurrent == true) {
+                            Navigator.pop(context);
+                          }
+                        },
                       ),
                       const SizedBox(width: 8),
                       Expanded(
@@ -95,9 +146,16 @@ class SampleTrainingPage extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
                     children: [
                       Text(
-                        session.day.label(s),
+                        session.label(s),
                         style: theme.textTheme.headlineLarge,
                       ),
+                      if (session.source != SampleSource.free)
+                        Text(switch (session.source) {
+                          SampleSource.planned => s.planned,
+                          SampleSource.manual => s.manual,
+                          SampleSource.repeat => s.repeatLast,
+                          SampleSource.free => s.freeTraining,
+                        }, style: theme.textTheme.bodySmall),
                       const SizedBox(height: 6),
                       Text(
                         s.progress(session.checked.length, names.length),
@@ -135,8 +193,17 @@ class SampleTrainingPage extends StatelessWidget {
                       const SizedBox(height: 12),
                       FilledButton(
                         key: const Key('finish-sample-training'),
-                        onPressed: () => Navigator.pop(context, true),
+                        onPressed: session.checked.isEmpty
+                            ? null
+                            : () => _confirm(context, cancel: false),
                         child: Text(s.finish),
+                      ),
+                      if (session.checked.isEmpty)
+                        Text(s.zeroHint, style: theme.textTheme.bodySmall),
+                      TextButton(
+                        key: const Key('cancel-training'),
+                        onPressed: () => _confirm(context, cancel: true),
+                        child: Text(s.cancelTraining),
                       ),
                       const SizedBox(height: 12),
                       Text(

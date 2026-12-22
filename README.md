@@ -1,6 +1,6 @@
 # PureRep
 
-**Windows 换机请先读[交接手册和三段提示词](WINDOWS_HANDOFF.md)**。请指定 codex/windows-handoff 分支，默认分支仍是早期品牌稿。
+**Windows 换机请先读[交接手册和三段提示词](WINDOWS_HANDOFF.md)**。03-01 请指定 `codex/03-01-training-home` 分支，默认分支仍是早期品牌稿。
 
 一款为力量训练设计的离线记录应用。先让作者能在 Android 真机上完成一次日常训练、恢复中断的记录并回看历史，长期维护 Android 与 iOS。
 
@@ -23,11 +23,12 @@
 
 ## 体验当前版本
 
-应用启动时显示双片 P，打开本地 SQLite 并恢复已有记录后进入[训练首页](docs/evidence/02-03/train-zh.png)。若打开失败，会暂停写入并显示重试。
+应用启动时显示双片 P，打开本地 SQLite 并恢复已有记录后进入训练首页。查看 03-01 组件预览（[浅色](docs/evidence/03-01/light.png) · [深色](docs/evidence/03-01/dark.png)）。若打开失败，会暂停写入并显示重试。
 
-1. 点「上肢 A」或「下肢 A」，[勾选一个动作](docs/evidence/02-03/checked-zh.png)。点左上角箭头或按系统返回，查看[计划页的继续训练条](docs/evidence/02-03/plans-zh.png)。
-2. 在「我的」切换[中英文、主题和重量单位](docs/evidence/02-03/display-en.png)，向下滚动可[切换日期格式](docs/evidence/02-03/preview-en.png)。点击继续训练，[原有勾选仍然保留](docs/evidence/02-03/resumed-en.png)。
-3. 向下滚动并点「结束示例」回到来源页。本期动作用于演示，勾选不写入训练历史。重启后清除示例和临时偏好。本机原有训练记录保留。
+1. 点「推 A」按计划进入，或点卡片上的 A/B 手选版本。点计划名可切换上下肢、推拉腿、四分化或无计划。
+2. 勾选动作后按系统返回，从「计划」或「我的」点继续训练。可以先切换语言、主题或单位，核对勾选和版本。
+3. 点「结束示例」。临时换日或改练另一版本时，可保留进度或按本次调整。取消需确认。未勾选时只能继续或取消。
+4. 点右上角加号开始自由训练，完成过一次示例后也可重复上次。样例、轮换和偏好只保留到本次运行结束，原有 SQLite 记录不受影响。
 
 计划页展示二、三、四分化样例。试用切换计划、A/B 轮换和进度选择可打开[浏览器原型](assets/prototype/index.html)。本分支已合入[上下肢二分化的验证分支](https://github.com/lopezriley956-netizen/RepoZero/tree/codex/prototype-split-validation)。正式计划管理按 [03-05](docs/tasks/03-05.md) 验收。开源时间与许可证待确认。
 
